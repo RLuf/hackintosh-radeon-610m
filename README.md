@@ -70,6 +70,8 @@ bash install-610m.sh --undo     # restore the previous EFI
 bash install-610m.sh --power --apply   # also install the CPU power module (Ryzen 5 7520U only)
 ```
 
+**Which files go where?** The whole OpenCore EFI folder of the reference machine, file by file, with what each one is for: **[EFI folder structure](docs/tree.md)**.
+
 From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
 
 From `v0052` the release number is the number of the last patch in the series. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
@@ -195,6 +197,7 @@ OpenCore (EFI/OC)
 | [`README.pt-BR.md`](README.pt-BR.md) | This page in Brazilian Portuguese |
 | [`docs/INSTALL.md`](docs/INSTALL.md), [`installer/`](installer/) | Installation guide and the installer (`install-610m.sh`, `check-610m.sh`, `radeon610m.py`); options in [`installer/README.md`](installer/README.md) |
 | [`docs/MANUAL-INSTALL.md`](docs/MANUAL-INSTALL.md) | The driver installation command by command, with the second copy of the EFI and the way back through Linux |
+| [`docs/tree.md`](docs/tree.md) | The OpenCore EFI folder of the reference machine as a tree: what each file is for and which ones the Radeon 610M needs |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Hackintosh troubleshooting: problems during the macOS Sequoia installation and what to do |
 | [`docs/porte-610m/`](docs/porte-610m/) | The port: patch series, build and lab scripts, research tools and generated tables, with an index in [`docs/porte-610m/README.md`](docs/porte-610m/README.md) |
 | [`docs/porte-610m/patches/`](docs/porte-610m/patches/) | All 60 patches in the series, applicable via `git am` onto upstream `87a01b5`; [index](docs/porte-610m/patches/README.md) with date, subject and kext label of each |

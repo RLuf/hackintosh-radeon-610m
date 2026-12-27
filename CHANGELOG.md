@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### EFI folder structure (2026-12-27)
+
+- `docs/tree.md`: the OpenCore EFI folder of the Lenovo 82X5 as a tree, with what each file is for and which ones belong to the Radeon 610M driver, to the boot of macOS and to this laptop.
+- `README.md`, `README.pt-BR.md` and `docs/README.md`: link to it. `AGENTS.md`: when to update it.
+
 ### Demonstration video (2026-12-26)
 
 - `video/`: Hackintosh Video Tools running on the Radeon 610M, 20 of 20 tests passed, in English and in Brazilian Portuguese.

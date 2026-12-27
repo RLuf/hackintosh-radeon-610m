@@ -65,6 +65,8 @@ bash install-610m.sh --undo     # restaura a EFI anterior
 bash install-610m.sh --power --apply   # instala também o módulo de energia da CPU (só Ryzen 5 7520U)
 ```
 
+**Que arquivo vai em que lugar?** A pasta EFI do OpenCore da máquina de referência, arquivo por arquivo, com a função de cada um: **[estrutura da EFI](docs/tree.md)** (em inglês).
+
 Três recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
 
 | Boot-arg | O que faz | Desde |
