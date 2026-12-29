@@ -18,6 +18,10 @@ temperature went from 53.75 C at rest to 98.0 C and the clock up to
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 ---
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
+Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
+
  src/RembrandtGfx/smu.cpp | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 

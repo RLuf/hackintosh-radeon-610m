@@ -25,6 +25,10 @@ firmware-loaded wait still hides them for the rest of the boot.
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 ---
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
+Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
+
  src/RembrandtGfx/display.cpp |  4 +++-
  src/RembrandtGfx/vcn.cpp     | 45 ++++++++++++++++++++++++++----------
  2 files changed, 36 insertions(+), 13 deletions(-)
