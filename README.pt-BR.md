@@ -114,7 +114,7 @@ A parte técnica (arquitetura, patches, etapas e mapa do repositório) está no 
 
 ## Autoria e licença
 
-Porte da Radeon 610M: **Roger Luft** ([@RLuf](https://github.com/RLuf) · [GitHub Sponsors](https://github.com/sponsors/RLuf)). Origens e avisos de licença de todos os componentes: [`CREDITS.md`](CREDITS.md) e [`AUTHORS.md`](AUTHORS.md). Para citar o projeto: [`CITATION.cff`](CITATION.cff).
+Porte da Radeon 610M: **Roger Luft** ([@RLuf](https://github.com/RLuf) · [GitHub Sponsors](https://github.com/sponsors/RLuf)). Origens e avisos de licença de todos os componentes: [`CREDITS.md`](CREDITS.md) e [`AUTHORS.md`](AUTHORS.md). Para citar o projeto: [`CITATION.cff`](CITATION.cff). DOI de todas as versões: [10.5281/zenodo.25740290](https://doi.org/10.5281/zenodo.25740290).
 
 Copyright (C) 2026 Roger Luft. Licença [GPL-2.0](LICENSE): cópias, forks e reempacotamentos mantêm os avisos de autoria, a licença e os créditos.
 

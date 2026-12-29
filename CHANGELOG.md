@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `CITATION.cff`, `README.md` and `README.pt-BR.md`: DOI of the Zenodo record, `10.5281/zenodo.25740290`, valid for all versions.
+
 ### Five videos, linked from the main page (2026-12-29)
 
 - `video/`: four more videos, in English and in Brazilian Portuguese: the Radeon 610M with Metal, the frame clock from 61.75 to 60.00, SuperTuxKart through Metal, and five things that stop the installation.
