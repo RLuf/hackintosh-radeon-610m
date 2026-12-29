@@ -36,7 +36,7 @@
     },
     {
       "identifier": "https://github.com/HarveyYasuo/hp-14-em0021la-sequoia",
-      "relation": "hasPart",
+      "relation": "isDerivedFrom",
       "resource_type": "software"
     },
     {
