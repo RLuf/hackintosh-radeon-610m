@@ -14,6 +14,7 @@ Documentation release: the driver is the one of `v0060` (60 patches, kext log la
 - `CITATION.cff` and `.zenodo.json`: author, ORCID, license and third-party origins for citation and for the Zenodo record.
 - `README.md` and `README.pt-BR.md`: links to them. `docs/MANUAL-INSTALL.md`: example version. `AGENTS.md`: when to update them.
 - `AUTHORS.md`: ORCID of the author.
+- `README.md`: release numbering, with `v0061` as a documentation release of the same 60 patches.
 
 ### EFI folder structure (2026-12-27)
 
