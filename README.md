@@ -10,6 +10,7 @@
 [![Architecture RDNA 2 GC 10.3.7](https://img.shields.io/badge/Arch-RDNA%202%20%C2%B7%20GC%2010.3.7%20%C2%B7%202%20CUs-ED1C24?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m-sequoia)
 [![Acceleration Metal 3D + WindowServer](https://img.shields.io/badge/Accel-Metal%203D%20%2B%20WindowServer-2ea043?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m-sequoia)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-0969da?style=flat-square)](LICENSE)
+[![DOI 10.5281/zenodo.25740290](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25740290-0969da?style=flat-square)](https://doi.org/10.5281/zenodo.25740290)
 
 **Homologated by Roger Luft, author of the Radeon 610M port, on the Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) and 15.8.5 (24H350).**
 
@@ -224,7 +225,7 @@ OpenCore (EFI/OC)
 | [`CREDITS.md`](CREDITS.md) | Full origins, attributions, and license compliance audit |
 | [`AGENTS.md`](AGENTS.md) | Rules for AI agents working on the repository |
 | [`AUTHORS.md`](AUTHORS.md) | Authorship and copyright of the 610M port, and what a redistribution must keep |
-| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | How to cite the project: author, ORCID, license and origins; data of the Zenodo record |
+| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | How to cite the project: author, ORCID, license and origins; data of the Zenodo record. DOI for all versions: [10.5281/zenodo.25740290](https://doi.org/10.5281/zenodo.25740290) |
 
 ---
 
