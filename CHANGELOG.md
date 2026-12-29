@@ -5,13 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Added
+## [v0062] - 2026-12-29
+
+Documentation release: the driver is the one of `v0060` (60 patches, kext log label `0060`), and the installer is unchanged.
+
+### DOI (2026-12-29)
+
 - `CITATION.cff`, `README.md` and `README.pt-BR.md`: DOI of the Zenodo record, `10.5281/zenodo.25740290`, valid for all versions.
 
 ### Installer first on the main page, YouTube links (2026-12-29)
 
 - `README.md` and `README.pt-BR.md`: the installation comes right after the list of laptops, before the measurements and the videos, with a table by starting point (no macOS yet, macOS Sequoia already booting, older driver) and the driver in three steps. Links to it at the top of the page.
 - `README.md`, `README.pt-BR.md` and `video/README.md`: YouTube link of each of the ten videos, with its release date.
+- `docs/INSTALL.md`: how to save the video BIOS table (`VFCT`) while still on Linux, before installing macOS. `docs/MANUAL-INSTALL.md`: example version.
+- `docs/TROUBLESHOOTING.md`: links to the video about the five things that stop the installation.
 
 ### Five videos, linked from the main page (2026-12-29)
 

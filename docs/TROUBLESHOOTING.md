@@ -3,6 +3,8 @@
 
 What to do when the macOS Sequoia installation, started from Apple's recovery through OpenCore, stops or seems to freeze, and when the screen freezes with the Radeon 610M driver running. Observed on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M), whose installation finished on December 22, 2026.
 
+Five of these problems in one video, *Five things that stop the installation, and what fixed each one*: [English](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/blob/main/video/radeon610m-install-troubleshooting-en.mp4) · [YouTube](https://youtu.be/sQi3ojADHBY) (from January 3, 2027); [Portuguese](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/blob/main/video/radeon610m-install-troubleshooting-pt.mp4) · [YouTube](https://youtu.be/AcYzOSucDp0) (from January 8, 2027).
+
 | Symptom | What to do |
 |---|---|
 | [`PKDownloadError error 8`](#pkdownloaderror-error-8-while-installing-macos) during the countdown | Start the installation again and leave the computer untouched until it restarts |
