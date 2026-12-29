@@ -5,10 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v0061] - 2026-12-29
+
+Documentation release: the driver is the one of `v0060` (60 patches, kext log label `0060`), and the installer is unchanged.
+
 ### Citation files (2026-12-29)
 
 - `CITATION.cff` and `.zenodo.json`: author, ORCID, license and third-party origins for citation and for the Zenodo record.
-- `README.md`: row for them.
+- `README.md` and `README.pt-BR.md`: links to them. `docs/MANUAL-INSTALL.md`: example version. `AGENTS.md`: when to update them.
 - `AUTHORS.md`: ORCID of the author.
 
 ### EFI folder structure (2026-12-27)

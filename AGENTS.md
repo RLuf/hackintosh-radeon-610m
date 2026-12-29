@@ -30,4 +30,5 @@ The Radeon 610M (Mendocino, `1002:1506`) port of RembrandtGfx for macOS Sequoia.
   4. `CHANGELOG.md`: the section of the version; `docs/porte-610m/patches/README.md`: the row of each new patch.
   5. The release notes, ending with the text of `RECOMMENDATION` in `.github/workflows/release.yml`.
   6. The issues the release concerns, answered with its link and the same closing text.
-- Releases are tags `vNNNN` (e.g. `v0044`) created only by the maintainer. A release that changes only `third_party/` or the installer keeps the kext log label.
+- A project that enters or leaves `CREDITS.md`, or a change of author or license, also changes `CITATION.cff` and `.zenodo.json`; Zenodo archives every release with the data of `.zenodo.json` and gives it a permanent DOI.
+- Releases are tags `vNNNN` (e.g. `v0044`) created only by the maintainer. A release that changes only `third_party/`, the installer or the documentation keeps the kext log label.
