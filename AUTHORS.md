@@ -6,6 +6,7 @@
 **Roger Luft** — author and copyright holder of the Radeon 610M (Mendocino, `1002:1506`) port: the 60-patch series over RembrandtGfx, the installer, the build and lab scripts, the research tools and the documentation in this repository.
 
 - Site: <https://about.rogerluft.com.br/?lang=en>
+- ORCID: <https://orcid.org/0009-0002-1370-7278>
 - GitHub: [@RLuf](https://github.com/RLuf) · [GitHub Sponsors](https://github.com/sponsors/RLuf)
 - Home of the project: <https://github.com/RLuf/hackintosh-radeon-610m-sequoia>
 

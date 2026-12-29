@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+title: 'Hackintosh Radeon 610M: Metal driver port for macOS Sequoia'
+abstract: 'Port of the RembrandtGfx graphics driver to the AMD Radeon 610M (Mendocino, 1002:1506, Ryzen 3 7320U and Ryzen 5 7520U) with Metal acceleration on macOS Sequoia, by Roger Luft. It contains the patch series, the installer, the build and research tools and the documentation. Derivative work of RembrandtGfx by caoshiyuan0211-blip (GPL-2.0). It uses ported logic from Radeonized (MIT, Copyright (c) 2026 RembrandtGPU contributors) and carries MendocinoPowerManagement by HarveyYasuo (GPL-2.0). Developed with Claude (Anthropic) as coding assistant. Full credits and licenses: AUTHORS.md and CREDITS.md.'
+authors:
+- given-names: Roger
+  family-names: Luft
+  alias: RLuf
+  orcid: https://orcid.org/0009-0002-1370-7278
+  website: https://about.rogerluft.com.br/?lang=en
+repository-code: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+license: GPL-2.0-only
+keywords:
+- hackintosh
+- Radeon 610M
+- AMD Mendocino
+- macOS Sequoia
+- Metal
+- kext
+- Lilu
+- OpenCore
+- RembrandtGfx
+- graphics driver
+references:
+- type: software
+  title: RembrandtGfx (winmax2-2022-6800u-hackintosh)
+  authors:
+  - name: caoshiyuan0211-blip
+  repository-code: https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh
+  license: GPL-2.0-only
+  notes: Base driver; this project is a derivative work, from commit 87a01b51c4a16123f88a50cfe9c4f85990b7c2cc.
+- type: software
+  title: Radeonized
+  authors:
+  - name: RembrandtGPU contributors
+  repository-code: https://github.com/FranciumOS-org/Radeonized
+  license: MIT
+  notes: Ported logic and applied findings, listed in CREDITS.md.
+- type: software
+  title: MendocinoPowerManagement (hp-14-em0021la-sequoia)
+  authors:
+  - name: HarveyYasuo
+  repository-code: https://github.com/HarveyYasuo/hp-14-em0021la-sequoia
+  license: GPL-2.0-only
+  notes: Copied into third_party/mendocino, with two files changed.
+- type: software
+  title: Lilu
+  authors:
+  - name: acidanthera
+  repository-code: https://github.com/acidanthera/Lilu
+  license: BSD-3-Clause
+  notes: The kext compiles against it.

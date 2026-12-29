@@ -213,6 +213,7 @@ OpenCore (EFI/OC)
 | [`CREDITS.md`](CREDITS.md) | Full origins, attributions, and license compliance audit |
 | [`AGENTS.md`](AGENTS.md) | Rules for AI agents working on the repository |
 | [`AUTHORS.md`](AUTHORS.md) | Authorship and copyright of the 610M port, and what a redistribution must keep |
+| [`CITATION.cff`](CITATION.cff) · [`.zenodo.json`](.zenodo.json) | How to cite the project: author, ORCID, license and origins; data of the Zenodo record |
 
 ---
 
