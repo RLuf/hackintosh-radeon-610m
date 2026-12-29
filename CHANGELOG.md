@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Five videos, linked from the main page (2026-12-29)
+
+- `video/`: four more videos, in English and in Brazilian Portuguese: the Radeon 610M with Metal, the frame clock from 61.75 to 60.00, SuperTuxKart through Metal, and five things that stop the installation.
+- `video/`: Hackintosh Video Tools with the stress screen shown in full and new narration in Portuguese.
+- `README.md` and `README.pt-BR.md`: links to the videos.
+
 ## [v0061] - 2026-12-29
 
 Documentation release: the driver is the one of `v0060` (60 patches, kext log label `0060`), and the installer is unchanged.

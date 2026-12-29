@@ -49,6 +49,16 @@ Este projeto aplica uma **série de 60 patches** sobre o **RembrandtGfx**, um pl
 | **Vídeo por hardware** (`-rmbvcn`) | H.264 e HEVC: decodificação a 632,6 e 551,7 quadros por segundo, codificação a 187,4 e 155,8 |
 | **Jogo em OpenGL 4.1** | SuperTuxKart 1.5 de 115,7 a 118,2 quadros por segundo |
 
+### Vídeos
+
+| Vídeo | Inglês | Português |
+|---|---|---|
+| A Radeon 610M rodando o macOS Sequoia com Metal | [Inglês](video/radeon610m-short-en.mp4) (0:27) | [Português](video/radeon610m-short-pt.mp4) (0:33) |
+| Hackintosh Video Tools: 20 testes reais de aceleração, 20 de 20 | [Inglês](video/radeon610m-video-tools-en.mp4) (0:57) | [Português](video/radeon610m-video-tools-pt.mp4) (1:08) |
+| O relógio de quadros, de 61,75 para 60,00 | [Inglês](video/radeon610m-frameclock-en.mp4) (0:25) | [Português](video/radeon610m-frameclock-pt.mp4) (0:26) |
+| SuperTuxKart pelo Metal, com a leitura da GPU ao vivo | [Inglês](video/radeon610m-game-metal-en.mp4) (0:50) | [Português](video/radeon610m-game-metal-pt.mp4) (0:59) |
+| Cinco coisas que param a instalação, e o que resolveu cada uma | [Inglês](video/radeon610m-install-troubleshooting-en.mp4) (1:34) | [Português](video/radeon610m-install-troubleshooting-pt.mp4) (1:43) |
+
 ---
 
 ## Instalação

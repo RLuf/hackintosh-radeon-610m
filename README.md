@@ -54,6 +54,16 @@ This project applies a **60-patch series** on top of **RembrandtGfx** (a [Lilu](
 | **Compositor Efficiency** | `WindowServer` CPU dropped from **~49%** (software rendering) to **~3%** (Metal hardware composition), **`0`** GPU errors, **`0`** kernel panics |
 | **Interrupt Latency** | **`~1.8 ms`** Metal command round-trip (`IH` ring / `MSI`) |
 
+### Videos
+
+| Video | English | Brazilian Portuguese |
+|---|---|---|
+| The Radeon 610M running macOS Sequoia with Metal | [English](video/radeon610m-short-en.mp4) (0:27) | [Portuguese](video/radeon610m-short-pt.mp4) (0:33) |
+| Hackintosh Video Tools: 20 real acceleration tests, 20 of 20 | [English](video/radeon610m-video-tools-en.mp4) (0:57) | [Portuguese](video/radeon610m-video-tools-pt.mp4) (1:08) |
+| The frame clock, from 61.75 to 60.00 | [English](video/radeon610m-frameclock-en.mp4) (0:25) | [Portuguese](video/radeon610m-frameclock-pt.mp4) (0:26) |
+| SuperTuxKart through Metal, with live GPU readings | [English](video/radeon610m-game-metal-en.mp4) (0:50) | [Portuguese](video/radeon610m-game-metal-pt.mp4) (0:59) |
+| Five things that stop the installation, and what fixed each one | [English](video/radeon610m-install-troubleshooting-en.mp4) (1:34) | [Portuguese](video/radeon610m-install-troubleshooting-pt.mp4) (1:43) |
+
 ---
 
 ## Installation
@@ -207,6 +217,7 @@ OpenCore (EFI/OC)
 | [`docs/porte-610m/tools-fzmacinstall/`](docs/porte-610m/tools-fzmacinstall/) | Boot diagnosis, one-boot video experiment and `kc-le.py`, the reader of kexts inside a macOS Kernel Collection ([index](docs/porte-610m/tools-fzmacinstall/README.md)) |
 | [`docs/porte-610m/generated/`](docs/porte-610m/generated/) | Generated DCN 3.1.6 tables: register remap from DCN 3.0.2 and the valid PHY register bitmap ([index](docs/porte-610m/generated/README.md)) |
 | [`docs/porte-610m/patches-nuvem-2311/`](docs/porte-610m/patches-nuvem-2311/) | Four stand-alone patches of 23 and 24 Nov 2026, kept as a record ([index](docs/porte-610m/patches-nuvem-2311/README.md)) |
+| [`video/`](video/) | Five videos of the Radeon 610M on macOS Sequoia, in English and in Brazilian Portuguese |
 | [`tools/`](tools/) | `metal-bench.swift`, the Metal compute benchmark behind the GFLOPS figure, and `fz-ciclo.sh`, the hands-free test cycle ([index](tools/README.md)) |
 | [`third_party/mendocino/`](third_party/mendocino/) | Source of MendocinoPowerManagement (CPU idle for the Ryzen 5 7520U, by HarveyYasuo), built by CI and installed with `install-610m.sh --power` |
 | [`CHANGELOG.md`](CHANGELOG.md) | Detailed patch-by-patch changelog and kext label mapping |
