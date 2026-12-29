@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Puts the kext of patch 0054 and the boot-arg -rmbvblsync in the EFI, so the display tick follows the
 # vertical blank of OTG0, measures the tick rate from the driver log, and takes them out again.
 #

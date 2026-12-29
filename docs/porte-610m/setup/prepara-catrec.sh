@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Rebuilds the video driver with all the patches and leaves on CATREC what the new system needs:
 # kext, patches, tools and the MediaTek USB Wi-Fi package (MT7601U, 148f:7601).
 # CATREC is the FAT partition of the SSD, visible in both systems (15.8.3 and 15.8.1).

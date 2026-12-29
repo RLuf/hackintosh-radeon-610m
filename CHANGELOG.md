@@ -1,9 +1,18 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Changelog
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+### New repository name (2026-12-29)
+
+- The repository is now `RLuf/hackintosh-radeon-610m`. GitHub redirects the old address, `hackintosh-radeon-610m-sequoia`, to it: links, clones, issues and release downloads keep working.
+- `README.md` and `README.pt-BR.md`: new title, "Hackintosh Radeon 610M — macOS Metal Driver", and new subtitle.
+- `.github/workflows/release.yml`: recognizes the repository by its ID, which does not change with the name.
+- `installer/install-610m.sh`: downloads the latest release from the new address.
+- `CITATION.cff` and `.zenodo.json`: new title; `CITATION.cff` also has the new address. The DOI for all versions is the same, `10.5281/zenodo.25740290`.
+- Links and license notices of every file with the new address. The patches of the series are unchanged.
 
 ## [v0062] - 2026-12-29
 

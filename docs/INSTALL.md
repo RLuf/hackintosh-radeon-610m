@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Installing the Radeon 610M driver
 
 This guide adds the driver (`RembrandtGfx.kext`) to a macOS Sequoia that **already boots through OpenCore** and adds graphics acceleration to it. An installer does the technical work: it detects the GPU, builds the video BIOS in the format Apple's driver expects, copies the kext and edits `config.plist`. Before writing anything, it backs up the EFI.
@@ -24,7 +24,7 @@ sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin
 | Apple's command line tools (for `python3`) | Nothing to do: if they are missing, the installer asks macOS for them, Apple's window opens, you click **Install** and accept the license, and the installer waits and continues by itself |
 | Internet access (to download the driver, unless you have the release `.zip`) | — |
 
-**Reference machine:** Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U), BIOS set to 2048 MB of video memory. Tell us how it went on your machine in an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues).
+**Reference machine:** Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U), BIOS set to 2048 MB of video memory. Tell us how it went on your machine in an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues).
 
 **Do not use together:** WhateverGreen and NootedRed. The installer disables both in `config.plist`, because they compete with this driver for the GPU.
 
@@ -38,12 +38,12 @@ Test it first: restart, pick the USB stick in the BIOS boot menu (on the Lenovo,
 
 ## Step 2 — Download
 
-If the [latest release](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) has a `Radeon610M-<version>.zip` file, download it: it carries the driver, the installer and this guide (go into the `installer` folder inside it). If not, on the repository page click **Code** > **Download ZIP** and unzip it.
+If the [latest release](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) has a `Radeon610M-<version>.zip` file, download it: it carries the driver, the installer and this guide (go into the `installer` folder inside it). If not, on the repository page click **Code** > **Download ZIP** and unzip it.
 
 Open **Terminal** and go to the installer folder, for example:
 
 ```bash
-cd ~/Downloads/hackintosh-radeon-610m-sequoia-main/installer
+cd ~/Downloads/hackintosh-radeon-610m-main/installer
 ```
 
 With `Radeon610M-<version>.zip`, the installer uses the driver that comes with it. With the code ZIP, it downloads the driver from the latest release and checks it against the release's `SHA256SUMS`.
@@ -112,13 +112,13 @@ These are the same checks as `bash check-610m.sh`. `--apply --no-auto-check` ins
    It restores `EFI/OC` as it was before the driver (asks for `YES`). On a macOS that has no `~/Radeon610M-backup/`, it uses the copy `EFI/OC-backup-610m` from the EFI partition.
 
    From Linux, Windows or the UEFI shell there is no script to run: in the EFI partition, rename `EFI/OC` to `EFI/OC-with-610m` and `EFI/OC-backup-610m` to `EFI/OC`.
-3. Restart normally. Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues) with the laptop model, the Step 3 output and, if it exists, the file `/private/var/log/rmb-msgbuf.log`.
+3. Restart normally. Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues) with the laptop model, the Step 3 output and, if it exists, the file `/private/var/log/rmb-msgbuf.log`.
 
 ---
 
 ## Common problems
 
-Trouble installing macOS itself, such as `PKDownloadError error 8` or a long freeze on the installer's first boot? See [Hackintosh troubleshooting](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/blob/main/docs/TROUBLESHOOTING.md).
+Trouble installing macOS itself, such as `PKDownloadError error 8` or a long freeze on the installer's first boot? See [Hackintosh troubleshooting](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/docs/TROUBLESHOOTING.md).
 
 **"VFCT table: NOT published by macOS"**
 The installer then looks for a copy of the table by itself, in this order: `~/Radeon610M-backup/VFCT.bin` (kept by an earlier installation), a file `VFCT*.bin` or `VFCT*.aml` next to the installer, in `Downloads` or on the Desktop, the tables OpenCore dumps to the EFI partition (`SysReport/ACPI/VFCT*.aml`), `EFI/OC` and the root of the EFI partition, and the root of every mounted disk. It uses the first file that holds the video BIOS of the `1002:1506` and shows which one, with the maker's name written in the table.
@@ -209,4 +209,4 @@ Measured on the Lenovo IdeaPad 1 82X5 (details in the [README](../README.md) and
 
 ---
 
-Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md) · source: <https://github.com/RLuf/hackintosh-radeon-610m-sequoia>
+Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md) · source: <https://github.com/RLuf/hackintosh-radeon-610m>

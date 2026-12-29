@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # docs/porte-610m/ — the Radeon 610M port
 
 Everything the port of RembrandtGfx to the Radeon 610M (Mendocino, `1002:1506`) is made of. The folder name is Portuguese for "610M port"; paths are kept as they are because scripts, the `Release` workflow and the changelog refer to them.

@@ -1,14 +1,14 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 <div align="center">
 
-# Hackintosh Radeon 610M — macOS Sequoia
+# Hackintosh Radeon 610M — macOS Metal Driver
 
-**Metal 3D & GPU-Composited Display Acceleration on AMD Radeon 610M (Mendocino) under macOS Sequoia 15.8.1 and 15.8.5**
+**AMD Mendocino · macOS Sequoia & Tahoe · Ryzen 7520U/7320U**
 
-[![macOS Sequoia 15.8.1 and 15.8.5](https://img.shields.io/badge/macOS-Sequoia%2015.8.1%20%C2%B7%2015.8.5-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m-sequoia)
-[![GPU AMD Radeon 610M](https://img.shields.io/badge/GPU-AMD%20Radeon%20610M%20(1002%3A1506)-ED1C24?style=flat-square&logo=amd&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m-sequoia)
-[![Architecture RDNA 2 GC 10.3.7](https://img.shields.io/badge/Arch-RDNA%202%20%C2%B7%20GC%2010.3.7%20%C2%B7%202%20CUs-ED1C24?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m-sequoia)
-[![Acceleration Metal 3D + WindowServer](https://img.shields.io/badge/Accel-Metal%203D%20%2B%20WindowServer-2ea043?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m-sequoia)
+[![macOS Sequoia 15.8.1 and 15.8.5](https://img.shields.io/badge/macOS-Sequoia%2015.8.1%20%C2%B7%2015.8.5-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
+[![GPU AMD Radeon 610M](https://img.shields.io/badge/GPU-AMD%20Radeon%20610M%20(1002%3A1506)-ED1C24?style=flat-square&logo=amd&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
+[![Architecture RDNA 2 GC 10.3.7](https://img.shields.io/badge/Arch-RDNA%202%20%C2%B7%20GC%2010.3.7%20%C2%B7%202%20CUs-ED1C24?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m)
+[![Acceleration Metal 3D + WindowServer](https://img.shields.io/badge/Accel-Metal%203D%20%2B%20WindowServer-2ea043?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-0969da?style=flat-square)](LICENSE)
 [![DOI 10.5281/zenodo.25740290](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25740290-0969da?style=flat-square)](https://doi.org/10.5281/zenodo.25740290)
 
@@ -16,7 +16,7 @@
 
 **macOS Tahoe 26: in testing, awaiting a stable release.**
 
-**[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Tests](#tests) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
+**[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) · [Tests](#tests) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
@@ -33,10 +33,10 @@ Laptops it has run on:
 | Laptop | Processor | macOS Sequoia | Source |
 |---|---|---|---|
 | **Lenovo IdeaPad 1 82X5** | Ryzen 5 7520U | 15.8.1 and 15.8.5 | Reference machine of the port |
-| **HP 14-em0021la** | Ryzen 5 7520U | 15.8.3 | [Issue #1](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/1) |
-| **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue #27](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/27) |
-| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue #3](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/3) |
-| **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue #6](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/6) |
+| **HP 14-em0021la** | Ryzen 5 7520U | 15.8.3 | [Issue #1](https://github.com/RLuf/hackintosh-radeon-610m/issues/1) |
+| **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue #27](https://github.com/RLuf/hackintosh-radeon-610m/issues/27) |
+| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue #3](https://github.com/RLuf/hackintosh-radeon-610m/issues/3) |
+| **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue #6](https://github.com/RLuf/hackintosh-radeon-610m/issues/6) |
 
 ---
 
@@ -52,7 +52,7 @@ One installer does the work: it detects the GPU, builds the video BIOS, copies t
 
 ### Install the driver in three steps
 
-1. Download `Radeon610M-<version>.zip` from the [latest release](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) and unzip it. Keep a USB stick that boots macOS without this driver.
+1. Download `Radeon610M-<version>.zip` from the [latest release](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) and unzip it. Keep a USB stick that boots macOS without this driver.
 2. In Terminal, go to the `installer` folder inside it and run the check, which writes nothing, and then the installation:
 
    ```bash
@@ -79,9 +79,9 @@ From `v0052` to `v0060` the release number is the number of the last patch in th
 
 After the restart, check the graphics with **Hackintosh Video Tools**, the test program in [`tests/`](tests/): 20 automatic tests of Metal, display, OpenGL, OpenCL and H.264/HEVC hardware video, plus stress loads and live charts of memory, load, temperature and power. It changes nothing on the system.
 
-1. [Download the `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/raw/main/tests/HackintoshVideoTools-0.1.3.dmg), open it and drag the app onto Applications.
+1. [Download the `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m/raw/main/tests/HackintoshVideoTools-0.1.3.dmg), open it and drag the app onto Applications.
 2. The first time, allow it in System Settings > Privacy & Security > "Open Anyway".
-3. Press "Run all tests". "Save report" writes a report you can attach to an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues).
+3. Press "Run all tests". "Save report" writes a report you can attach to an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues).
 
 On the Lenovo 82X5, 20 of 20 tests pass with `-rmbvcn` and `-rmbsensors`. What each test does: **[tests/README.md](tests/README.md)**.
 

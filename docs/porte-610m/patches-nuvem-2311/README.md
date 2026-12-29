@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # docs/porte-610m/patches-nuvem-2311/ — stand-alone patches of 23 and 24 Nov 2026
 
 Four patches written against `src/RembrandtGfx/kern_start.cpp` on 23 and 24 Nov 2026, each with the measurement that motivated it in its message. They are kept as a record of that line of work. The build does not read this folder: the driver is the series in [`../patches/`](../patches/).

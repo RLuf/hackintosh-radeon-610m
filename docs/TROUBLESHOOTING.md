@@ -1,9 +1,9 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Hackintosh troubleshooting: installing and running macOS Sequoia
 
 What to do when the macOS Sequoia installation, started from Apple's recovery through OpenCore, stops or seems to freeze, and when the screen freezes with the Radeon 610M driver running. Observed on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M), whose installation finished on December 22, 2026.
 
-Five of these problems in one video, *Five things that stop the installation, and what fixed each one*: [English](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/blob/main/video/radeon610m-install-troubleshooting-en.mp4) · [YouTube](https://youtu.be/sQi3ojADHBY) (from January 3, 2027); [Portuguese](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/blob/main/video/radeon610m-install-troubleshooting-pt.mp4) · [YouTube](https://youtu.be/AcYzOSucDp0) (from January 8, 2027).
+Five of these problems in one video, *Five things that stop the installation, and what fixed each one*: [English](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/video/radeon610m-install-troubleshooting-en.mp4) · [YouTube](https://youtu.be/sQi3ojADHBY) (from January 3, 2027); [Portuguese](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/video/radeon610m-install-troubleshooting-pt.mp4) · [YouTube](https://youtu.be/AcYzOSucDp0) (from January 8, 2027).
 
 | Symptom | What to do |
 |---|---|
@@ -137,7 +137,7 @@ sudo plutil -replace Misc.Boot.Timeout -integer 5 /Volumes/EFI/EFI/OC/config.pli
 
 **Symptom.** With the Radeon 610M driver up to `v0056`, a game that draws with OpenGL stops the screen. Seen on the reference machine with SuperTuxKart 1.5 on its OpenGL renderer.
 
-**What to do.** Install [`v0057`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/tag/v0057) or newer. The boot-arg it uses, `-rmbpcalloc7e`, is already among the ones the installer writes. If the screen is stopped, restart the computer first.
+**What to do.** Install [`v0057`](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0057) or newer. The boot-arg it uses, `-rmbpcalloc7e`, is already among the ones the installer writes. If the screen is stopped, restart the computer first.
 
 **What was measured.** With `v0057` on the reference machine (macOS 15.8.5), SuperTuxKart 1.5 on OpenGL 4.1 ran four 60 s profile runs at 115.7 to 118.2 frames per second with no GPU hang. Details in [OpenGL from `v0057`](INSTALL.md#opengl-from-v0057).
 
@@ -147,14 +147,14 @@ sudo plutil -replace Misc.Boot.Timeout -integer 5 /Volumes/EFI/EFI/OC/config.pli
 
 **Symptom.** With the Radeon 610M driver up to `v0059`, the screen freezes while the GPU is under heavy load. Reproduced on the reference machine (macOS 15.8.5) while scrolling a page of sixty 4000 x 3000 photos in Firefox with Apple Maps open.
 
-**What to do.** Install [`v0060`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/tag/v0060) or newer: interrupts keep running under heavy load. If the screen is stopped, restart the computer first.
+**What to do.** Install [`v0060`](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0060) or newer: interrupts keep running under heavy load. If the screen is stopped, restart the computer first.
 
 **What was measured.** With `v0060` on the same machine, about 710,000 Metal command buffers completed under a load generator with 0 errors. The same photos, a WebGL 2 page and Apple Maps open together ran for 4 minutes in Firefox and 3 min 46 s in Chrome with no error line in the driver log.
 
-**If it still freezes.** Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues) with the release installed, the macOS version, the program in use, `/private/var/log/rmb-msgbuf.log` and any `.gpuRestart` file from `/Library/Logs/DiagnosticReports`.
+**If it still freezes.** Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues) with the release installed, the macOS version, the program in use, `/private/var/log/rmb-msgbuf.log` and any `.gpuRestart` file from `/Library/Logs/DiagnosticReports`.
 
 ---
 
-Did you hit something else? Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues) with the computer model, the macOS version and a photo of the last lines on the screen.
+Did you hit something else? Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues) with the computer model, the macOS version and a photo of the last lines on the screen.
 
 Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md)

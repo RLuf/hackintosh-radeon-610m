@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Compiles each RembrandtGfx object with the exact flags of src/RembrandtGfx/Makefile (KFLAGS/CXXFLAGS),
 # without linking (linking requires the ld64 from cctools-port). Reads the object list from the OBJS line of the Makefile.
 # fw.o is left out: fw.s embeds the firmware pieces from fw/, which are not part of the repository.

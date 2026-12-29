@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Arms the stage 1 test in the experiment (EFI/OCX) with the 5-patch kext that is on CATREC
 # and starts, in the background, the installation of Apple's command line tools.
 # The sudo password comes in through the FZPW variable. No password in this file.

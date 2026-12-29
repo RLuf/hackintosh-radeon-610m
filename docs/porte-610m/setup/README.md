@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # docs/porte-610m/setup/ — build and lab scripts
 
 Two kinds of script live here. `build-mac.sh` is what anyone needs to build the driver. The others are the lab scripts of the development machine (Lenovo IdeaPad 1 `82X5`): they carry that machine's constants (the UUID of its EFI partition, the `~/fzdrv` work folder, the `CATREC` volume, `/mnt/dados/fzwork` on its Linux) and are published as the record of how each stage was armed, booted and checked. Read and adapt them before running on another machine. Script names are in Portuguese; the table gives their meaning.

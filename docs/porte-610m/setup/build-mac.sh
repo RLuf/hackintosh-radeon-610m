@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Builds the RembrandtGfx ported to the Radeon 610M on macOS itself, with Apple's command line
 # tools (clang and ld). Does not need the Ubuntu environment of the Deepin install.
 # Usage: bash build-mac.sh PATCHES_DIR

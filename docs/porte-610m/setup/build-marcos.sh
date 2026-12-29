@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Builds and links the kexts of milestones M1, M2 and M3 of the Radeon 610M port and generates the video BIOS.
 # Runs on the machine's Deepin 25 (host pop25), OUTSIDE the isolated environment. Uses ~/fzdrv/entrar.sh.
 # Prerequisites, already set up on 2026-11-19: /mnt/dados/fzwork with build-root, src/rembrandt

@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Closes the checks that were left open on 2026-11-22. Read only: nothing is loaded or changed.
 # Short output on purpose, to fit in the read through the bridge.
 K=/Volumes/CATREC/fzmac/porte-610m/kext-5patches/RembrandtGfx.kext

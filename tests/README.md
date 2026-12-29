@@ -1,4 +1,4 @@
-<!-- Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | CC BY 4.0 (LICENSE.txt) | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | CC BY 4.0 (LICENSE.txt) | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Tests: Hackintosh Video Tools
 
 Hackintosh Video Tools checks graphics and video acceleration on macOS: 20 automatic tests that call the system and verify the answer, 12 checks by eye, stress loads, and live charts of memory, load, temperature and power. Run it after installing the Radeon 610M driver to see what works on your computer.
@@ -21,7 +21,7 @@ Measured on the Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U, macOS 15.8.5) with the dri
 
 ## Install and run
 
-1. [Download the `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/raw/main/tests/HackintoshVideoTools-0.1.3.dmg). To check it, run `shasum -a 256 HackintoshVideoTools-0.1.3.dmg` and compare with:
+1. [Download the `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m/raw/main/tests/HackintoshVideoTools-0.1.3.dmg). To check it, run `shasum -a 256 HackintoshVideoTools-0.1.3.dmg` and compare with:
 
    ```
    73fba2e755a1bfae9f0248594963b5928dd89bcf577efc37aa033cc7f561dc8a
@@ -100,7 +100,7 @@ Every reading names its source. A sensor the machine does not publish, or a driv
 
 ## Report
 
-"Save report" writes `report.md`, `report.json` and `samples.csv` to `~/Documents/HackintoshVideoTools`. The terminal mode writes the same report. Attach it when you open an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues) about the driver.
+"Save report" writes `report.md`, `report.json` and `samples.csv` to `~/Documents/HackintoshVideoTools`. The terminal mode writes the same report. Attach it when you open an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues) about the driver.
 
 ## License
 

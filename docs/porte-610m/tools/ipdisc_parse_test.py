@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 """User-space test of ipdisc.cpp (milestone M1 of the 610M port) and decoder of the IP table.
 
 Cuts out of the real ipdisc.cpp the constants, the bounds-checked helpers, mmCopy() (the

@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Arms stage 2 in the experiment (EFI/OCX): fake identity 73ff, augmented video BIOS and rmbstage=2.
 # The three things go in together: fake identity with rmbstage=1 is the worst combination (M2-NOTAS, section 7).
 # Keeps a copy of the experiment's config.plist first. The normal EFI/OC is not touched.

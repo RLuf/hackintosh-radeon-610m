@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Takes Roger Luft's USBMap-XHC0.kext to EFI/OCX as well (video experiment boot).
 # Roger Luft's script (~/fzdrv/usbmap/instala-usbmap-xhc0.sh) installs the map only in EFI/OC. Without the map,
 # the experiment boot is left with the Realtek Bluetooth 0bda:c123 on XHC0 PRT2 and bluetoothd/BlueTool
