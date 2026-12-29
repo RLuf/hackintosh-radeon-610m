@@ -9,6 +9,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Documentation release: the driver is the one of `v0060` (60 patches, kext log label `0060`), and the installer is unchanged.
 
+### Test program (2026-12-29)
+
+- `tests/`: Hackintosh Video Tools 0.1.3 (`.dmg`, CC BY 4.0), the program that tests graphics and video acceleration, with a README of what each test does. It reads the temperature and the clock of the GPU from the `RMBSensors` dictionary of the driver (`-rmbsensors`).
+- `README.md` and `README.pt-BR.md`: section Tests, right after the installation.
+
 ### DOI (2026-12-29)
 
 - `CITATION.cff`, `README.md` and `README.pt-BR.md`: DOI of the Zenodo record, `10.5281/zenodo.25740290`, valid for all versions.
