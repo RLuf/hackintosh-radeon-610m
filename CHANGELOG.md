@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Citation files (2026-12-29)
+
+- `CITATION.cff` and `.zenodo.json`: author, ORCID, license and third-party origins for citation and for the Zenodo record.
+- `README.md`: row for them.
+- `AUTHORS.md`: ORCID of the author.
+
 ### EFI folder structure (2026-12-27)
 
 - `docs/tree.md`: the OpenCore EFI folder of the Lenovo 82X5 as a tree, with what each file is for and which ones belong to the Radeon 610M driver, to the boot of macOS and to this laptop.
