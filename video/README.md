@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Videos
 
 The Radeon 610M running on macOS Sequoia 15.8.5, recorded and measured on the Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U). Every video has narration and captions in English or in Brazilian Portuguese. Click a language to watch it.

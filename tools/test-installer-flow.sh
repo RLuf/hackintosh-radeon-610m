@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 #
 # Tests the whole flow of installer/install-610m.sh on a made-up machine: card detection and refusal,
 # the macOS build on record, the hooks check, both EFI backups, --apply, the post-boot check and --undo;

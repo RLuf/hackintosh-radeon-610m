@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # One hands-free cycle of the 610M video experiment:
 #   checks the EFI -> arms ONE boot through EFI/OCX -> reboots -> the capture service stores the log and returns to the normal boot.
 # Writes nothing to EFI/OC or EFI/OCX. The experiment boot is valid for one boot only.

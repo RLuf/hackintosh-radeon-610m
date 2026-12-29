@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Builds the driver with all the patches of the context and swaps the experiment kext (EFI/OCX) for the new one.
 # Also shows the OpenCore menu configuration and the boot variables that macOS sees.
 # The sudo password comes in through the FZPW variable. Short output, to fit in the read through the bridge.

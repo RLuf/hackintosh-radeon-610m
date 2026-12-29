@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # docs/porte-610m/patches/ — the driver, as a patch series
 
 The Radeon 610M driver is not kept as a source tree. It is the upstream RembrandtGfx at commit `87a01b5` ([caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh)) plus the 59 patches of this folder, applied in order with `git am`. All of them are authored by Roger Luft.

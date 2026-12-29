@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 #
 # Installer for the Radeon 610M driver (RembrandtGfx) on macOS Sequoia with OpenCore.
 #
@@ -39,7 +39,7 @@
 #   --no-auto-check         with --apply: do not leave the check to run by itself at the next login
 set -euo pipefail
 
-REPO=RLuf/hackintosh-radeon-610m-sequoia
+REPO=RLuf/hackintosh-radeon-610m
 LILU_URL=https://github.com/acidanthera/Lilu/releases/download/1.7.2/Lilu-1.7.2-RELEASE.zip
 OCGUID=4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102
 HERE=$(cd "$(dirname "$0")" && pwd)

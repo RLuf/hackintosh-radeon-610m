@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Authors
 
 ## Radeon 610M port
@@ -8,7 +8,7 @@
 - Site: <https://about.rogerluft.com.br/?lang=en>
 - ORCID: <https://orcid.org/0009-0002-1370-7278>
 - GitHub: [@RLuf](https://github.com/RLuf) · [GitHub Sponsors](https://github.com/sponsors/RLuf)
-- Home of the project: <https://github.com/RLuf/hackintosh-radeon-610m-sequoia>
+- Home of the project: <https://github.com/RLuf/hackintosh-radeon-610m>
 
 Developed with `opus-fable` (Claude, Anthropic) as coding assistant.
 
@@ -27,4 +27,4 @@ This project is licensed under the GNU General Public License, version 2 ([`LICE
 3. **Ship the license with the program.** `LICENSE` (and `LICENSE.amdgpu` for the firmware) accompany every source or binary distribution, including release archives.
 4. **Keep it GPL-2.0** and offer the complete corresponding source with any binary.
 
-A derived project should also say where it comes from: "Based on the Radeon 610M port by Roger Luft, https://github.com/RLuf/hackintosh-radeon-610m-sequoia".
+A derived project should also say where it comes from: "Based on the Radeon 610M port by Roger Luft, https://github.com/RLuf/hackintosh-radeon-610m".

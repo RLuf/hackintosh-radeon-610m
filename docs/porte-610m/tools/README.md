@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # docs/porte-610m/tools/ — research tools of the port
 
 Small programs written during the port to read what the hardware, the firmware and the Linux headers say, and to generate the tables the driver uses. All are read-only on their inputs. The Python ones use only the standard library.

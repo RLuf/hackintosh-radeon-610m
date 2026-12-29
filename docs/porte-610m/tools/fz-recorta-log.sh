@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Cuts the LAST boot out of the cumulative RembrandtGfx log, stores it in ~/fzdrv with the stage, patch
 # and kext sha in the name, and shows the lines that decide stage 3. Read-only on the system.
 # Usage: bash fz-recorta-log.sh [log file, default /private/var/log/rmb-msgbuf.log]

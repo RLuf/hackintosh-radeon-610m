@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-// Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+// Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 // metal-bench: compute load to measure the GPU clock by timing.
 // Usage: metal-bench [repetitions=20] [iterations per element=2048]
 // Each element does `iter` chained FMAs (2 FLOPs each) over 1M floats; measures the GPU time of each dispatch.

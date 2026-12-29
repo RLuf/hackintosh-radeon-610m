@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # EFI folder structure
 
 What is inside the OpenCore EFI of the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M) running macOS Sequoia 15.8.5 with the Radeon 610M driver, and what each file is for. Read from the EFI partition of that machine on December 26, 2026.
@@ -84,8 +84,8 @@ On a macOS Sequoia that already boots through OpenCore, the driver adds three th
 ## Where to get a ready EFI
 
 - [fzmacinstall](https://github.com/RLuf/fzmacinstall) builds an OpenCore EFI for your hardware.
-- The [`v0041` release](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/tag/v0041) carries the reference EFI of the Lenovo 82X5 (`EFI-referencia-IdeaPad-82X5-Ryzen5-7520U-OC-1.0.8.zip`), from before the graphics driver, Wi-Fi and Bluetooth. Its serial numbers are empty: generate yours for `iMacPro1,1` before the first boot.
+- The [`v0041` release](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0041) carries the reference EFI of the Lenovo 82X5 (`EFI-referencia-IdeaPad-82X5-Ryzen5-7520U-OC-1.0.8.zip`), from before the graphics driver, Wi-Fi and Bluetooth. Its serial numbers are empty: generate yours for `iMacPro1,1` before the first boot.
 
 ---
 
-Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md) · source: <https://github.com/RLuf/hackintosh-radeon-610m-sequoia>
+Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md) · source: <https://github.com/RLuf/hackintosh-radeon-610m>

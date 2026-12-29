@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 # Checks whether the system's AuxiliaryKernelExtensions.kc is intact. Read only on the system file:
 # the new copy is generated in /tmp and compared. Short output, to fit in the read through the bridge.
 F=/Library/KernelCollections/AuxiliaryKernelExtensions.kc

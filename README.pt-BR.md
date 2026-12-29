@@ -1,15 +1,15 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 <div align="center">
 
-# Hackintosh Radeon 610M no macOS Sequoia
+# Hackintosh Radeon 610M — Driver Metal para macOS
 
-**Aceleração 3D com Metal e tela composta pela GPU na AMD Radeon 610M (Mendocino), no macOS Sequoia 15.8.1 e 15.8.5**
+**AMD Mendocino · macOS Sequoia e Tahoe · Ryzen 7520U/7320U**
 
 **Homologado por Roger Luft, autor do porte da Radeon 610M, no Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) e 15.8.5 (24H350).**
 
 **macOS Tahoe 26: em testes, à espera de uma versão estável.**
 
-**[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Testes](#testes) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
+**[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) · [Testes](#testes) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
 
 [English](README.md) · **Português (Brasil)**
 
@@ -26,10 +26,10 @@ Notebooks em que ele já rodou:
 | Notebook | Processador | macOS Sequoia | Fonte |
 |---|---|---|---|
 | **Lenovo IdeaPad 1 82X5** | Ryzen 5 7520U | 15.8.1 e 15.8.5 | Máquina de referência do porte |
-| **HP 14-em0021la** | Ryzen 5 7520U | 15.8.3 | [Issue 1](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/1) |
-| **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue 27](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/27) |
-| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue 3](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/3) |
-| **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue 6](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/6) |
+| **HP 14-em0021la** | Ryzen 5 7520U | 15.8.3 | [Issue 1](https://github.com/RLuf/hackintosh-radeon-610m/issues/1) |
+| **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue 27](https://github.com/RLuf/hackintosh-radeon-610m/issues/27) |
+| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue 3](https://github.com/RLuf/hackintosh-radeon-610m/issues/3) |
+| **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue 6](https://github.com/RLuf/hackintosh-radeon-610m/issues/6) |
 
 ---
 
@@ -45,7 +45,7 @@ Um instalador faz o trabalho: detecta a GPU, monta a BIOS de vídeo, copia o kex
 
 ### Instale o driver em três passos
 
-1. Baixe o `Radeon610M-<versão>.zip` da [release mais recente](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) e descompacte. Tenha um pendrive que inicie o macOS sem este driver.
+1. Baixe o `Radeon610M-<versão>.zip` da [release mais recente](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) e descompacte. Tenha um pendrive que inicie o macOS sem este driver.
 2. No Terminal, entre na pasta `installer` que vem dentro dele e rode a conferência, que não grava nada, e depois a instalação:
 
    ```bash
@@ -79,9 +79,9 @@ Três recursos são opcionais e vêm desligados. Cada um é ligado por um boot-a
 
 Depois de reiniciar, confira o vídeo com o **Hackintosh Video Tools**, o programa de testes da pasta [`tests/`](tests/): 20 testes automáticos de Metal, tela, OpenGL, OpenCL e vídeo H.264/HEVC por hardware, além de testes de carga e gráficos ao vivo de memória, uso, temperatura e energia. Ele não muda nada no sistema.
 
-1. [Baixe o `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/raw/main/tests/HackintoshVideoTools-0.1.3.dmg), abra e arraste o aplicativo para Aplicativos.
+1. [Baixe o `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m/raw/main/tests/HackintoshVideoTools-0.1.3.dmg), abra e arraste o aplicativo para Aplicativos.
 2. Na primeira vez, libere em Ajustes do Sistema > Privacidade e Segurança > "Abrir Mesmo Assim".
-3. Aperte "Run all tests". "Save report" grava um relatório que pode ser anexado a uma [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues).
+3. Aperte "Run all tests". "Save report" grava um relatório que pode ser anexado a uma [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues).
 
 No Lenovo 82X5, 20 de 20 testes passam com `-rmbvcn` e `-rmbsensors`. O que cada teste faz: **[tests/README.md](tests/README.md)** (em inglês).
 
@@ -129,7 +129,7 @@ Os vídeos saem no YouTube um por dia, às 14h de Brasília, de 30/12/2026 a 08/
 | **Fundo da mesa branco** depois da instalação | O papel de parede animado precisa de aceleração gráfica: instale o [driver da Radeon 610M](docs/INSTALL.md). [Detalhes](docs/TROUBLESHOOTING.md#white-desktop-background-after-installing-macos-sequoia) |
 | **`VFCT table: NOT published by macOS`** no instalador do driver | Copie a tabela pelo Linux no mesmo computador (`/sys/firmware/acpi/tables/VFCT`) e informe com `--vfct`. [Detalhes](docs/TROUBLESHOOTING.md#vfct-table-not-published-by-macos-in-the-driver-installer) |
 | **O menu do OpenCore espera uma tecla** em todo boot | Ponha `5` em `Misc` > `Boot` > `Timeout` no `config.plist`. [Detalhes](docs/TROUBLESHOOTING.md#opencore-menu-waits-for-a-key-forever) |
-| **Ícones embaralhados** no Ryzen 3 7320U | Instale a `v0052` ou mais nova. [Issue 8](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/8) |
+| **Ícones embaralhados** no Ryzen 3 7320U | Instale a `v0052` ou mais nova. [Issue 8](https://github.com/RLuf/hackintosh-radeon-610m/issues/8) |
 | **Jogo em OpenGL trava a tela** (até a `v0056`) | Instale a `v0057` ou mais nova. [Detalhes](docs/TROUBLESHOOTING.md#a-game-using-opengl-freezes-the-screen) |
 | **A tela trava sob carga pesada** (até a `v0059`) | Instale a `v0060` ou mais nova. [Detalhes](docs/TROUBLESHOOTING.md#the-screen-freezes-under-heavy-load) |
 
@@ -139,7 +139,7 @@ Guia completo, em inglês: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.m
 
 ## Mais informações
 
-A parte técnica (arquitetura, patches, etapas e mapa do repositório) está no [README em inglês](README.md) e no [CHANGELOG](CHANGELOG.md). Rodou no seu notebook ou encontrou um problema? Abra uma [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues), em português ou em inglês.
+A parte técnica (arquitetura, patches, etapas e mapa do repositório) está no [README em inglês](README.md) e no [CHANGELOG](CHANGELOG.md). Rodou no seu notebook ou encontrou um problema? Abra uma [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues), em português ou em inglês.
 
 ## Autoria e licença
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 #
 # Tests the python3 step of installer/install-610m.sh (Apple's command line tools) with stand-ins
 # for uname, sw_vers, xcode-select and the /usr/bin/python3 stub. Runs on Linux or macOS and

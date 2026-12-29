@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # installer/ — installer of the Radeon 610M driver
 
 Runs on the user's macOS Sequoia, booted through OpenCore. The step-by-step guide is [`../docs/INSTALL.md`](../docs/INSTALL.md). The release package `Radeon610M-<version>.zip` carries this folder next to the built kext.

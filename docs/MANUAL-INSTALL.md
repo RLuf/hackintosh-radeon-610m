@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Installing the Radeon 610M driver by hand, command by command
 
 The same installation as the [installation guide](INSTALL.md), written as the exact commands to type in **Terminal**, one at a time, with what each one answers. Steps 1 to 4 show the commands and the answers of the installation on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U) with macOS Sequoia 15.8.5 (24H350) and driver v0044, on December 23, 2026.
@@ -7,7 +7,7 @@ Replace three things with yours wherever they appear:
 
 | In this guide | Yours |
 |---|---|
-| `Radeon610M-<version>` | the folder unzipped from the [latest release](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest), e.g. `Radeon610M-v0062` |
+| `Radeon610M-<version>` | the folder unzipped from the [latest release](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest), e.g. `Radeon610M-v0062` |
 | `disk0s1` | the EFI partition found in [Step 2](#step-2--find-the-efi-partition) |
 | `/Volumes/USBSTICK` | a USB stick or partition formatted as FAT32 or exFAT, used in [Step 5](#step-5--second-copy-of-the-efi-outside-the-macos-disk) |
 
@@ -157,4 +157,4 @@ The fourth line keeps the `EFI/OC` with the driver under the name `OC-610m`; the
 
 ---
 
-Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md) · source: <https://github.com/RLuf/hackintosh-radeon-610m-sequoia>
+Radeon 610M macOS port by **Roger Luft** ([@RLuf](https://github.com/RLuf)) · [GPL-2.0](../LICENSE) · credits and origins in [CREDITS.md](../CREDITS.md) · source: <https://github.com/RLuf/hackintosh-radeon-610m>

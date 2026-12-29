@@ -1,5 +1,5 @@
 {
-  "about": "Graphics cards known to the Radeon 610M driver installer. Part of https://github.com/RLuf/hackintosh-radeon-610m-sequoia (GPL-2.0-only, Copyright (C) 2026 Roger Luft). A card is 'supported' only with a measured boot on record; 'source' says where.",
+  "about": "Graphics cards known to the Radeon 610M driver installer. Part of https://github.com/RLuf/hackintosh-radeon-610m (GPL-2.0-only, Copyright (C) 2026 Roger Luft). A card is 'supported' only with a measured boot on record; 'source' says where.",
   "gpus": [
     {
       "id": "1002:1506",

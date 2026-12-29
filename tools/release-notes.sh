@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 #
 # Writes the notes of a release to stdout: the fixed opening paragraph, the section of the version in the
 # CHANGELOG and, last, the text of $RECOMMENDATION. Stops if the CHANGELOG has no section for the version

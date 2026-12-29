@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
-# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m-sequoia
+# Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 """Tools of the RembrandtGfx installer for the Radeon 610M (1002:1506).
 
 Uses only the Python 3 standard library. Always run it with `python3 -I`.
@@ -56,7 +56,7 @@ def gpu_properties(rom):
 KEXT_ENTRY = {
     "Arch": "Any",
     "BundlePath": "RembrandtGfx.kext",
-    "Comment": "Radeon 610M (RLuf/hackintosh-radeon-610m-sequoia)",
+    "Comment": "Radeon 610M (RLuf/hackintosh-radeon-610m)",
     "Enabled": True,
     "ExecutablePath": "Contents/MacOS/RembrandtGfx",
     "MaxKernel": "",

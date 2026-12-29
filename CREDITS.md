@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m-sequoia -->
+<!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Credits, Origins & Licenses
 
 This project is a derivative work and states so explicitly. An audit was carried out on November 26, 2026 comparing every line of code added by the patch series (1,380 lines of 38 characters or more across the 47 code patches; the 48th patch adds only the third-party notice) against all consulted third-party codebases.
