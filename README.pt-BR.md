@@ -9,6 +9,8 @@
 
 **macOS Tahoe 26: em testes, à espera de uma versão estável.**
 
+**[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
+
 [English](README.md) · **Português (Brasil)**
 
 </div>
@@ -17,7 +19,7 @@
 
 ## A Radeon 610M funciona no macOS?
 
-**Sim, desde 26 de novembro de 2026.** Este driver para Hackintosh dá à **AMD Radeon 610M** aceleração gráfica com Metal no **macOS Sequoia**, em notebooks com **Ryzen 5 7520U** e, a partir da `v0043`, com **Ryzen 3 7320U**. Para instalar, siga o [guia passo a passo](docs/INSTALL.md) (em inglês).
+**Sim, desde 26 de novembro de 2026.** Este driver para Hackintosh dá à **AMD Radeon 610M** aceleração gráfica com Metal no **macOS Sequoia**, em notebooks com **Ryzen 5 7520U** e, a partir da `v0043`, com **Ryzen 3 7320U**. Para instalar, veja a [Instalação](#instalação), logo abaixo.
 
 Notebooks em que ele já rodou:
 
@@ -28,6 +30,48 @@ Notebooks em que ele já rodou:
 | **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue 27](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/27) |
 | **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue 3](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/3) |
 | **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue 6](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/6) |
+
+---
+
+## Instalação
+
+Um instalador faz o trabalho: detecta a GPU, monta a BIOS de vídeo, copia o kext, edita o `config.plist` e guarda uma cópia da EFI. Os comandos são os mesmos em todos os notebooks da tabela acima. Comece pela linha que descreve o seu computador:
+
+| Seu computador hoje | O que fazer |
+|---|---|
+| **Ainda sem macOS** (só Linux ou Windows) | Comece pelo [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): a partir do Linux, ele prepara um disco com o recovery da Apple e uma EFI do OpenCore gerada para o seu hardware. Com o macOS Sequoia instalado, volte aqui para o driver de vídeo. Ainda no Linux, guarde em um pendrive a tabela da BIOS de vídeo deste computador, porque o instalador do driver precisa dela quando o macOS não a publica: `sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin` |
+| **O macOS Sequoia já inicia pelo OpenCore** | Instale o driver com os três passos abaixo. |
+| **Já tem uma versão mais antiga deste driver** | Baixe a release mais recente e siga os mesmos três passos. |
+
+### Instale o driver em três passos
+
+1. Baixe o `Radeon610M-<versão>.zip` da [release mais recente](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) e descompacte. Tenha um pendrive que inicie o macOS sem este driver.
+2. No Terminal, entre na pasta `installer` que vem dentro dele e rode a conferência, que não grava nada, e depois a instalação:
+
+   ```bash
+   cd installer
+   bash install-610m.sh            # só confere, não grava nada
+   bash install-610m.sh --apply    # instala (com cópia de segurança)
+   ```
+
+3. Reinicie e entre na sua conta. Cerca de um minuto depois, um relatório abre na tela dizendo se o driver subiu.
+
+Para voltar à EFI de antes do driver: `bash install-610m.sh --undo`. No Ryzen 5 7520U, `bash install-610m.sh --power --apply` instala também o módulo de energia da CPU.
+
+Cada passo explicado, com os requisitos e os problemas comuns: **[guia passo a passo](docs/INSTALL.md)** (em inglês).
+
+**Que arquivo vai em que lugar?** A pasta EFI do OpenCore da máquina de referência, arquivo por arquivo, com a função de cada um: **[estrutura da EFI](docs/tree.md)** (em inglês).
+
+Três recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
+
+| Boot-arg | O que faz | Desde |
+|---|---|---|
+| `-rmbvcn` | Vídeo H.264 e HEVC por hardware | `v0053`, automático a partir da `v0058` |
+| `-rmbvblsync` | Relógio de quadros no retraço vertical da tela, medido em 60,00 por segundo | `v0054` |
+| `-rmbsensors` | Temperatura e clocks da GPU no I/O Registry | `v0056` |
+
+> [!WARNING]
+> **Driver experimental, no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
 
 ---
 
@@ -51,42 +95,15 @@ Este projeto aplica uma **série de 60 patches** sobre o **RembrandtGfx**, um pl
 
 ### Vídeos
 
+Os vídeos saem no YouTube um por dia, às 14h de Brasília, de 30/12/2026 a 08/01/2027; cada link abre na data ao lado dele. Os arquivos deste repositório já podem ser vistos.
+
 | Vídeo | Inglês | Português |
 |---|---|---|
-| A Radeon 610M rodando o macOS Sequoia com Metal | [Inglês](video/radeon610m-short-en.mp4) (0:27) | [Português](video/radeon610m-short-pt.mp4) (0:33) |
-| Hackintosh Video Tools: 20 testes reais de aceleração, 20 de 20 | [Inglês](video/radeon610m-video-tools-en.mp4) (0:57) | [Português](video/radeon610m-video-tools-pt.mp4) (1:08) |
-| O relógio de quadros, de 61,75 para 60,00 | [Inglês](video/radeon610m-frameclock-en.mp4) (0:25) | [Português](video/radeon610m-frameclock-pt.mp4) (0:26) |
-| SuperTuxKart pelo Metal, com a leitura da GPU ao vivo | [Inglês](video/radeon610m-game-metal-en.mp4) (0:50) | [Português](video/radeon610m-game-metal-pt.mp4) (0:59) |
-| Cinco coisas que param a instalação, e o que resolveu cada uma | [Inglês](video/radeon610m-install-troubleshooting-en.mp4) (1:34) | [Português](video/radeon610m-install-troubleshooting-pt.mp4) (1:43) |
-
----
-
-## Instalação
-
-**Ainda não tem macOS no computador?** Comece pelo [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): a partir do Linux, ele prepara um disco com o recovery da Apple e uma EFI do OpenCore gerada para o seu hardware. Com o macOS Sequoia instalado, volte aqui para o driver de vídeo.
-
-Para usar o driver em um macOS Sequoia que já inicia pelo OpenCore, baixe o `Radeon610M-<versão>.zip` da [release mais recente](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) e siga o [guia passo a passo](docs/INSTALL.md). O instalador detecta a GPU, monta a BIOS de vídeo, copia o kext, edita o `config.plist` e guarda uma cópia da EFI:
-
-```bash
-cd installer
-bash install-610m.sh            # só confere, não grava nada
-bash install-610m.sh --apply    # instala (com cópia de segurança)
-bash install-610m.sh --undo     # restaura a EFI anterior
-bash install-610m.sh --power --apply   # instala também o módulo de energia da CPU (só Ryzen 5 7520U)
-```
-
-**Que arquivo vai em que lugar?** A pasta EFI do OpenCore da máquina de referência, arquivo por arquivo, com a função de cada um: **[estrutura da EFI](docs/tree.md)** (em inglês).
-
-Três recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
-
-| Boot-arg | O que faz | Desde |
-|---|---|---|
-| `-rmbvcn` | Vídeo H.264 e HEVC por hardware | `v0053`, automático a partir da `v0058` |
-| `-rmbvblsync` | Relógio de quadros no retraço vertical da tela, medido em 60,00 por segundo | `v0054` |
-| `-rmbsensors` | Temperatura e clocks da GPU no I/O Registry | `v0056` |
-
-> [!WARNING]
-> **Driver experimental, no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
+| A Radeon 610M rodando o macOS Sequoia com Metal | [Inglês](video/radeon610m-short-en.mp4) (0:27) · [YouTube](https://youtu.be/EOn1XQW1IRE) (30/12) | [Português](video/radeon610m-short-pt.mp4) (0:33) · [YouTube](https://youtu.be/Hb7uQPYvV4E) (04/01) |
+| Hackintosh Video Tools: 20 testes reais de aceleração, 20 de 20 | [Inglês](video/radeon610m-video-tools-en.mp4) (0:57) · [YouTube](https://youtu.be/a0pvUhB5Ehg) (31/12) | [Português](video/radeon610m-video-tools-pt.mp4) (1:08) · [YouTube](https://youtu.be/5_0WXcPeTbA) (05/01) |
+| O relógio de quadros, de 61,75 para 60,00 | [Inglês](video/radeon610m-frameclock-en.mp4) (0:25) · [YouTube](https://youtu.be/8wR76L7j8Bs) (01/01) | [Português](video/radeon610m-frameclock-pt.mp4) (0:26) · [YouTube](https://youtu.be/2Z6n2aF-hHA) (06/01) |
+| SuperTuxKart pelo Metal, com a leitura da GPU ao vivo | [Inglês](video/radeon610m-game-metal-en.mp4) (0:50) · [YouTube](https://youtu.be/YG0GO4m4ThA) (02/01) | [Português](video/radeon610m-game-metal-pt.mp4) (0:59) · [YouTube](https://youtu.be/92-OYA539lI) (07/01) |
+| Cinco coisas que param a instalação, e o que resolveu cada uma | [Inglês](video/radeon610m-install-troubleshooting-en.mp4) (1:34) · [YouTube](https://youtu.be/sQi3ojADHBY) (03/01) | [Português](video/radeon610m-install-troubleshooting-pt.mp4) (1:43) · [YouTube](https://youtu.be/AcYzOSucDp0) (08/01) |
 
 ---
 
