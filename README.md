@@ -16,7 +16,7 @@
 
 **macOS Tahoe 26: in testing, awaiting a stable release.**
 
-**[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
+**[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Tests](#tests) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
@@ -72,6 +72,18 @@ Every step explained, with the requirements and the common problems: **[step-by-
 From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
 
 From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` and `v0062` are documentation releases with the same 60 patches and the same driver as `v0060`. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
+
+---
+
+## Tests
+
+After the restart, check the graphics with **Hackintosh Video Tools**, the test program in [`tests/`](tests/): 20 automatic tests of Metal, display, OpenGL, OpenCL and H.264/HEVC hardware video, plus stress loads and live charts of memory, load, temperature and power. It changes nothing on the system.
+
+1. [Download the `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/raw/main/tests/HackintoshVideoTools-0.1.3.dmg), open it and drag the app onto Applications.
+2. The first time, allow it in System Settings > Privacy & Security > "Open Anyway".
+3. Press "Run all tests". "Save report" writes a report you can attach to an [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues).
+
+On the Lenovo 82X5, 20 of 20 tests pass with `-rmbvcn` and `-rmbsensors`. What each test does: **[tests/README.md](tests/README.md)**.
 
 ---
 
@@ -236,6 +248,7 @@ OpenCore (EFI/OC)
 | [`docs/porte-610m/generated/`](docs/porte-610m/generated/) | Generated DCN 3.1.6 tables: register remap from DCN 3.0.2 and the valid PHY register bitmap ([index](docs/porte-610m/generated/README.md)) |
 | [`docs/porte-610m/patches-nuvem-2311/`](docs/porte-610m/patches-nuvem-2311/) | Four stand-alone patches of 23 and 24 Nov 2026, kept as a record ([index](docs/porte-610m/patches-nuvem-2311/README.md)) |
 | [`video/`](video/) | Five videos of the Radeon 610M on macOS Sequoia, in English and in Brazilian Portuguese |
+| [`tests/`](tests/) | Hackintosh Video Tools, the program that tests graphics and video acceleration, with what each test does (CC BY 4.0) |
 | [`tools/`](tools/) | `metal-bench.swift`, the Metal compute benchmark behind the GFLOPS figure, and `fz-ciclo.sh`, the hands-free test cycle ([index](tools/README.md)) |
 | [`third_party/mendocino/`](third_party/mendocino/) | Source of MendocinoPowerManagement (CPU idle for the Ryzen 5 7520U, by HarveyYasuo), built by CI and installed with `install-610m.sh --power` |
 | [`CHANGELOG.md`](CHANGELOG.md) | Detailed patch-by-patch changelog and kext label mapping |

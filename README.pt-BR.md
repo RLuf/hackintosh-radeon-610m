@@ -9,7 +9,7 @@
 
 **macOS Tahoe 26: em testes, à espera de uma versão estável.**
 
-**[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
+**[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Testes](#testes) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
 
 [English](README.md) · **Português (Brasil)**
 
@@ -72,6 +72,18 @@ Três recursos são opcionais e vêm desligados. Cada um é ligado por um boot-a
 
 > [!WARNING]
 > **Driver experimental, no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
+
+---
+
+## Testes
+
+Depois de reiniciar, confira o vídeo com o **Hackintosh Video Tools**, o programa de testes da pasta [`tests/`](tests/): 20 testes automáticos de Metal, tela, OpenGL, OpenCL e vídeo H.264/HEVC por hardware, além de testes de carga e gráficos ao vivo de memória, uso, temperatura e energia. Ele não muda nada no sistema.
+
+1. [Baixe o `.dmg`](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/raw/main/tests/HackintoshVideoTools-0.1.3.dmg), abra e arraste o aplicativo para Aplicativos.
+2. Na primeira vez, libere em Ajustes do Sistema > Privacidade e Segurança > "Abrir Mesmo Assim".
+3. Aperte "Run all tests". "Save report" grava um relatório que pode ser anexado a uma [issue](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues).
+
+No Lenovo 82X5, 20 de 20 testes passam com `-rmbvcn` e `-rmbsensors`. O que cada teste faz: **[tests/README.md](tests/README.md)** (em inglês).
 
 ---
 
