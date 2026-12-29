@@ -8,6 +8,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - `CITATION.cff`, `README.md` and `README.pt-BR.md`: DOI of the Zenodo record, `10.5281/zenodo.25740290`, valid for all versions.
 
+### Installer first on the main page, YouTube links (2026-12-29)
+
+- `README.md` and `README.pt-BR.md`: the installation comes right after the list of laptops, before the measurements and the videos, with a table by starting point (no macOS yet, macOS Sequoia already booting, older driver) and the driver in three steps. Links to it at the top of the page.
+- `README.md`, `README.pt-BR.md` and `video/README.md`: YouTube link of each of the ten videos, with its release date.
+
 ### Five videos, linked from the main page (2026-12-29)
 
 - `video/`: four more videos, in English and in Brazilian Portuguese: the Radeon 610M with Metal, the frame clock from 61.75 to 60.00, SuperTuxKart through Metal, and five things that stop the installation.

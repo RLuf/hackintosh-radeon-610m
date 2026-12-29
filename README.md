@@ -16,6 +16,8 @@
 
 **macOS Tahoe 26: in testing, awaiting a stable release.**
 
+**[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
+
 **English** · [Português (Brasil)](README.pt-BR.md)
 
 </div>
@@ -24,7 +26,7 @@
 
 ## Does the Radeon 610M work on macOS?
 
-**Yes, since November 26, 2026.** This Hackintosh driver gives the **AMD Radeon 610M** graphics acceleration with Metal on **macOS Sequoia**, on laptops with the **Ryzen 5 7520U** and, from `v0043`, the **Ryzen 3 7320U**. To install it, go to the [step-by-step guide](docs/INSTALL.md).
+**Yes, since November 26, 2026.** This Hackintosh driver gives the **AMD Radeon 610M** graphics acceleration with Metal on **macOS Sequoia**, on laptops with the **Ryzen 5 7520U** and, from `v0043`, the **Ryzen 3 7320U**. To install it, see [Installation](#installation), right below.
 
 Laptops it has run on:
 
@@ -35,6 +37,41 @@ Laptops it has run on:
 | **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue #27](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/27) |
 | **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue #3](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/3) |
 | **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue #6](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/issues/6) |
+
+---
+
+## Installation
+
+One installer does the work: it detects the GPU, builds the video BIOS, copies the kext, edits `config.plist` and keeps a backup of the EFI. The commands are the same on every laptop in the table above. Start from the row that describes your computer:
+
+| Your computer now | What to do |
+|---|---|
+| **No macOS yet** (only Linux or Windows) | Start with [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): from Linux, it prepares a disk with Apple's recovery and an OpenCore EFI generated for your hardware. With macOS Sequoia installed, come back here for the graphics driver. While still on Linux, save this computer's video BIOS table to a USB stick, because the driver installer needs it when macOS does not publish it: `sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin` |
+| **macOS Sequoia already boots through OpenCore** | Install the driver with the three steps below. |
+| **An older version of this driver is installed** | Download the latest release and follow the same three steps. |
+
+### Install the driver in three steps
+
+1. Download `Radeon610M-<version>.zip` from the [latest release](https://github.com/RLuf/hackintosh-radeon-610m-sequoia/releases/latest) and unzip it. Keep a USB stick that boots macOS without this driver.
+2. In Terminal, go to the `installer` folder inside it and run the check, which writes nothing, and then the installation:
+
+   ```bash
+   cd installer
+   bash install-610m.sh            # check only, writes nothing
+   bash install-610m.sh --apply    # install (with backup)
+   ```
+
+3. Restart and log in. About a minute later, a report opens on the screen saying whether the driver came up.
+
+To go back to the EFI from before the driver: `bash install-610m.sh --undo`. On the Ryzen 5 7520U, `bash install-610m.sh --power --apply` also installs the CPU power module.
+
+Every step explained, with the requirements and the common problems: **[step-by-step guide](docs/INSTALL.md)**. The driver was developed on 15.8.1 (24H32); on the same Lenovo 82X5 it runs Metal and the GPU-composited desktop on 15.8.5 (24H350), and it has run on 15.8.3 (24H241) and 15.8.4 (24H326).
+
+**Which files go where?** The whole OpenCore EFI folder of the reference machine, file by file, with what each one is for: **[EFI folder structure](docs/tree.md)**.
+
+From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
+
+From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` is a documentation release with the same 60 patches and the same driver as `v0060`. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
 
 ---
 
@@ -57,35 +94,15 @@ This project applies a **60-patch series** on top of **RembrandtGfx** (a [Lilu](
 
 ### Videos
 
+The YouTube videos come out one per day at 17:00 UTC (14:00 in Brasília), from December 30, 2026 to January 8, 2027; each link opens on the date next to it. The files in this repository play right away.
+
 | Video | English | Brazilian Portuguese |
 |---|---|---|
-| The Radeon 610M running macOS Sequoia with Metal | [English](video/radeon610m-short-en.mp4) (0:27) | [Portuguese](video/radeon610m-short-pt.mp4) (0:33) |
-| Hackintosh Video Tools: 20 real acceleration tests, 20 of 20 | [English](video/radeon610m-video-tools-en.mp4) (0:57) | [Portuguese](video/radeon610m-video-tools-pt.mp4) (1:08) |
-| The frame clock, from 61.75 to 60.00 | [English](video/radeon610m-frameclock-en.mp4) (0:25) | [Portuguese](video/radeon610m-frameclock-pt.mp4) (0:26) |
-| SuperTuxKart through Metal, with live GPU readings | [English](video/radeon610m-game-metal-en.mp4) (0:50) | [Portuguese](video/radeon610m-game-metal-pt.mp4) (0:59) |
-| Five things that stop the installation, and what fixed each one | [English](video/radeon610m-install-troubleshooting-en.mp4) (1:34) | [Portuguese](video/radeon610m-install-troubleshooting-pt.mp4) (1:43) |
-
----
-
-## Installation
-
-**No macOS on the computer yet?** Start with [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): from Linux, it prepares a disk with Apple's recovery and an OpenCore EFI generated for your hardware. With macOS Sequoia installed, come back here for the graphics driver.
-
-To use the driver on a macOS Sequoia that already boots through OpenCore: **[step-by-step guide](docs/INSTALL.md)**. The driver was developed on 15.8.1 (24H32); on the same Lenovo 82X5 it runs Metal and the GPU-composited desktop on 15.8.5 (24H350), and it has run on 15.8.3 (24H241) and 15.8.4 (24H326). An installer detects the GPU, builds the video BIOS, copies the kext, edits `config.plist` and keeps a backup of the EFI:
-
-```bash
-cd installer
-bash install-610m.sh            # check only, writes nothing
-bash install-610m.sh --apply    # install (with backup)
-bash install-610m.sh --undo     # restore the previous EFI
-bash install-610m.sh --power --apply   # also install the CPU power module (Ryzen 5 7520U only)
-```
-
-**Which files go where?** The whole OpenCore EFI folder of the reference machine, file by file, with what each one is for: **[EFI folder structure](docs/tree.md)**.
-
-From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
-
-From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` is a documentation release with the same 60 patches and the same driver as `v0060`. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
+| The Radeon 610M running macOS Sequoia with Metal | [English](video/radeon610m-short-en.mp4) (0:27) · [YouTube](https://youtu.be/EOn1XQW1IRE) (Dec 30) | [Portuguese](video/radeon610m-short-pt.mp4) (0:33) · [YouTube](https://youtu.be/Hb7uQPYvV4E) (Jan 4) |
+| Hackintosh Video Tools: 20 real acceleration tests, 20 of 20 | [English](video/radeon610m-video-tools-en.mp4) (0:57) · [YouTube](https://youtu.be/a0pvUhB5Ehg) (Dec 31) | [Portuguese](video/radeon610m-video-tools-pt.mp4) (1:08) · [YouTube](https://youtu.be/5_0WXcPeTbA) (Jan 5) |
+| The frame clock, from 61.75 to 60.00 | [English](video/radeon610m-frameclock-en.mp4) (0:25) · [YouTube](https://youtu.be/8wR76L7j8Bs) (Jan 1) | [Portuguese](video/radeon610m-frameclock-pt.mp4) (0:26) · [YouTube](https://youtu.be/2Z6n2aF-hHA) (Jan 6) |
+| SuperTuxKart through Metal, with live GPU readings | [English](video/radeon610m-game-metal-en.mp4) (0:50) · [YouTube](https://youtu.be/YG0GO4m4ThA) (Jan 2) | [Portuguese](video/radeon610m-game-metal-pt.mp4) (0:59) · [YouTube](https://youtu.be/92-OYA539lI) (Jan 7) |
+| Five things that stop the installation, and what fixed each one | [English](video/radeon610m-install-troubleshooting-en.mp4) (1:34) · [YouTube](https://youtu.be/sQi3ojADHBY) (Jan 3) | [Portuguese](video/radeon610m-install-troubleshooting-pt.mp4) (1:43) · [YouTube](https://youtu.be/AcYzOSucDp0) (Jan 8) |
 
 ---
 
