@@ -12,7 +12,7 @@ Documentation release: the driver is the one of `v0060` (60 patches, kext log la
 ### New repository name (2026-12-29)
 
 - The repository is now `RLuf/hackintosh-radeon-610m`. GitHub redirects the old address, `hackintosh-radeon-610m-sequoia`, to it: links, clones, issues and release downloads keep working.
-- `README.md` and `README.pt-BR.md`: new title, "Hackintosh Radeon 610M — macOS Metal Driver", and new subtitle, "AMD Mendocino · macOS Sequoia & Tahoe · Ryzen 7520U/7320U", the same in both languages.
+- `README.md`: new title, "Hackintosh Radeon 610M — macOS Metal Driver", and new subtitle, "AMD Mendocino · macOS Sequoia & Tahoe · Ryzen 7520U/7320U". `README.pt-BR.md` has the title and the subtitle in Portuguese.
 - `.github/workflows/release.yml`: recognizes the repository by its ID, which does not change with the name.
 - `installer/install-610m.sh`: downloads the latest release from the new address.
 - `CITATION.cff` and `.zenodo.json`: new title; `CITATION.cff` also has the new address. The DOI for all versions is the same, `10.5281/zenodo.25740290`.
