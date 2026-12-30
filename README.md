@@ -71,7 +71,7 @@ Every step explained, with the requirements and the common problems: **[step-by-
 
 From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
 
-From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` and `v0062` are documentation releases with the same 60 patches and the same driver as `v0060`. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
+From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` to `v0063` are documentation releases with the same 60 patches and the same driver as `v0060`. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
 
 ---
 
