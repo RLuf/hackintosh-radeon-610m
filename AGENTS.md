@@ -19,7 +19,7 @@ The Radeon 610M (Mendocino, `1002:1506`) port of RembrandtGfx for macOS Sequoia.
 
 ## Git
 
-- The repository was called `hackintosh-radeon-610m-sequoia` until 2026-12-29. The old address works only through GitHub's redirect, so no repository may be created with that name. Patches `0049` and `0053` keep the old address in their text, because a published patch is not rewritten.
+- The repository was called `hackintosh-radeon-610m-sequoia` until 2026-12-29. The old address works only through GitHub's redirect, so no repository may be created with that name. Patches `0049` and `0053` keep the old address in their text, because the code of a published patch is not rewritten.
 - Every relevant change updates `AGENTS.md`, `CHANGELOG.md` and `README.md`.
 - This repository is the reference: it is what is built, released and tested. Before any change, read its history, its open issues and pull requests.
 - Every release version has its own branch, `release/vNNNN` (the tag's number), kept as history, versioning and backup. Before any change, make sure the branch of the current release exists on GitHub and work on a branch for the next version. `main` changes only through a pull request.
