@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 <div align="center">
 
-# Hackintosh Radeon 610M — macOS Metal Driver
+# Hackintosh Radeon 610M — Driver Metal para macOS
 
-**AMD Mendocino · macOS Sequoia & Tahoe · Ryzen 7520U/7320U**
+**AMD Mendocino · macOS Sequoia e Tahoe · Ryzen 7520U/7320U**
 
 **Homologado por Roger Luft, autor do porte da Radeon 610M, no Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) e 15.8.5 (24H350).**
 

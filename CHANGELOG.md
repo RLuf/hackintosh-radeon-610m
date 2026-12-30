@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- `README.pt-BR.md`: title and subtitle in Portuguese, "Hackintosh Radeon 610M — Driver Metal para macOS" and "AMD Mendocino · macOS Sequoia e Tahoe · Ryzen 7520U/7320U".
+
 ## [v0063] - 2026-12-30
 
 Documentation release: the driver is the one of `v0060` (60 patches, kext log label `0060`). The installer has the new repository address.
