@@ -162,7 +162,7 @@ sudo plutil -replace Misc.Boot.Timeout -integer 5 /Volumes/EFI/EFI/OC/config.pli
 
 ![Before and after: the header of System Settings > Displays cut to 6 bits per color, without and with 6-bit dithering](gradient-6-bit-before-after.png)
 
-*Top row: real screenshots before and with the patch. They look the same because they are taken before the panel step. The two rows below are calculated from them and show the output of that step; the last one has the contrast raised 8 times. They are not photos of the screen.*
+*The gradient of the header is shown with 4 times the contrast on both sides. BEFORE: the 6-bit bands are simulated from the real screenshot, because a screenshot is taken before the panel step and does not record them. AFTER: the real screenshot with the patch.*
 
 **Cause.** The panel (BOE `NT156WHM-N44`) has 6 bits, 64 levels, per color, and the image has 8. Dithering mixes neighboring pixels to hide the difference. Read in the driver log on the reference machine: the link to the panel runs at 6 bits per color, and the firmware leaves the dithering of the display engine on, but set for 8 bits (`FMT_BIT_DEPTH_CONTROL` `0x911`), which does nothing for a 6-bit panel.
 

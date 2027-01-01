@@ -9,9 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Smooth gradients on 6-bit panels, with the optional boot-arg `-rmbdither`. The driver has 61 patches and kext log label `0061`; without the boot-arg it works as in `v0060`.
 
-![Before and after: a gray gradient on a 6-bit panel, without and with 6-bit dithering](https://github.com/RLuf/hackintosh-radeon-610m/raw/v0064/docs/gradient-6-bit-before-after.png)
+![Before and after: a gray gradient on a 6-bit panel, without and with 6-bit dithering](https://github.com/RLuf/hackintosh-radeon-610m/raw/main/docs/gradient-6-bit-before-after.png)
 
-*Top row: real screenshots before and with the patch. They look the same because they are taken before the panel step. The two rows below are calculated from them and show the output of that step; the last one has the contrast raised 8 times. They are not photos of the screen.*
+*The gradient of the header is shown with 4 times the contrast on both sides. BEFORE: the 6-bit bands are simulated from the real screenshot, because a screenshot is taken before the panel step and does not record them. AFTER: the real screenshot with the patch.*
 
 ### 6-bit spatial dithering (2027-01-01)
 
