@@ -159,13 +159,14 @@ With the driver up it shows `"MetalPluginName" = "AMDRadeonX6000MTLDriver"`, the
 
 ## Optional features
 
-Three features of the driver are off by default. Each one is turned on by adding one word to `boot-args` in `EFI/OC/config.plist` (`NVRAM` > `Add` > `7C436110-AB2A-4BBB-A880-FE41995C9F82`) and turned off by taking it out and restarting. None of them is needed for Metal, OpenGL or the GPU-composited desktop.
+Four features of the driver are off by default. Each one is turned on by adding one word to `boot-args` in `EFI/OC/config.plist` (`NVRAM` > `Add` > `7C436110-AB2A-4BBB-A880-FE41995C9F82`) and turned off by taking it out and restarting. None of them is needed for Metal, OpenGL or the GPU-composited desktop.
 
 | Boot-arg | Since | What it does | In the driver log |
 |---|---|---|---|
 | `-rmbvcn` | `v0053` | Hardware video (VCN): the kext serves the VCN 3.1.1 firmware, sets the MMHUB table for this chip and powers the VCN and JPEG blocks up through the SMU. From `v0058` the H.264 and HEVC codecs are published by themselves, after the checks below. | lines starting with `vcn:` |
 | `-rmbvblsync` | `v0054` | The display tick follows the vertical blank of the panel instead of a timer. Measured on the Lenovo 82X5 (macOS 15.8.5): 60.00 ticks per second, against 61.75 with the timer on a 60.00 Hz panel. | `gopfb: tick follows OTG0 V_BLANK_START (-rmbvblsync)` |
 | `-rmbsensors` | `v0056` | Every 2 s, read-only, the kext reads the die temperature and the GFX and fabric clocks and publishes them as the `RMBSensors` dictionary of the accelerator. Read with `ioreg -rc AMDRadeonX6000_AMDNavi23GraphicsAccelerator -k RMBSensors`. Measured on the Lenovo 82X5 (macOS 15.8.5): 53.75 C at rest to 98.0 C under the test run, GFX clock 400 to 1900 MHz, fabric clock 1200 MHz. From `v0059` the raw `THM_TCON_CUR_TMP` is a 64-bit number. | `RMBSensors` on `AMDRadeonX6000_AMDNavi23GraphicsAccelerator` |
+| `-rmbdither` | `v0064` | For panels with 6 bits per color: turns on 6-bit spatial dithering in the display engine, with the values Linux uses, so gradients do not break into bands. Measured on the Lenovo 82X5 (panel BOE `NT156WHM-N44`, macOS 15.8.5): the firmware leaves `FMT_BIT_DEPTH_CONTROL` at `0x911`, dithering for 8 bits on a 6-bit link, and the driver sets `0xc123`. [Before and after](TROUBLESHOOTING.md#gray-gradients-show-in-bands) | `gopfb: dither: 6-bit spatial dithering ON` |
 
 `docs/porte-610m/setup/test-vcn.sh` and `test-vblsync.sh` in the repository add the boot-arg after copying the whole `EFI` folder twice, and put the copy back with `--undo`.
 
@@ -201,7 +202,8 @@ Measured on the Lenovo IdeaPad 1 82X5 (details in the [README](../README.md) and
 - dynamic GPU clock, up to 1900 MHz under load;
 - H.264 and HEVC hardware video with `-rmbvcn`: Hackintosh Video Tools 20 of 20;
 - die temperature and GPU clocks in the I/O Registry with `-rmbsensors`;
-- display tick at 60.00 per second with `-rmbvblsync`.
+- display tick at 60.00 per second with `-rmbvblsync`;
+- smooth gradients on a 6-bit panel with `-rmbdither`.
 
 ## Uninstall
 

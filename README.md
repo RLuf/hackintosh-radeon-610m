@@ -71,7 +71,7 @@ Every step explained, with the requirements and the common problems: **[step-by-
 
 From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
 
-From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` to `v0063` are documentation releases with the same 60 patches and the same driver as `v0060`. Three features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine) and `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry). See [Optional features](docs/INSTALL.md#optional-features).
+From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` to `v0063` are documentation releases with the same 60 patches and the same driver as `v0060`, and `v0064` adds patch `0061`. Four features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine), `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry) and `-rmbdither` (`v0064`, smooth gradients on 6-bit panels). See [Optional features](docs/INSTALL.md#optional-features).
 
 ---
 
@@ -93,7 +93,7 @@ On **November 26, 2026**, full **Metal 3D rendering** and **GPU-composited Windo
 
 Out of the box, macOS ships zero support for AMD Mendocino (`GC 10.3.7`): `ioreg -c IOAccelerator` comes up empty, no Apple kext matches `0x1506`, and existing community AMD APU efforts — such as NootedRed (Vega) and Radeonized for the 680M ([`src/common/rb_gpuname.h:57`](https://github.com/FranciumOS-org/Radeonized/blob/a5399fe1f3f0338dce3996c6638e78822c5d942c/src/common/rb_gpuname.h#L57-L58)) — do not support the 610M.
 
-This project applies a **60-patch series** on top of **RembrandtGfx** (a [Lilu](https://github.com/acidanthera/Lilu) kernel plugin) to adapt Apple's **Navi 23** graphics stack (`AMDRadeonX6000`, `AMDRadeonX6000Framebuffer`, `AMDRadeonX6000HWLibs`, and the user-space Metal driver) at runtime to Mendocino's much smaller silicon — discovered boot by boot by cross-checking live hardware measurements against Linux `amdgpu`, Mesa, and Apple binary disassembly.
+This project applies a **61-patch series** on top of **RembrandtGfx** (a [Lilu](https://github.com/acidanthera/Lilu) kernel plugin) to adapt Apple's **Navi 23** graphics stack (`AMDRadeonX6000`, `AMDRadeonX6000Framebuffer`, `AMDRadeonX6000HWLibs`, and the user-space Metal driver) at runtime to Mendocino's much smaller silicon — discovered boot by boot by cross-checking live hardware measurements against Linux `amdgpu`, Mesa, and Apple binary disassembly.
 
 ### Measured Highlights
 
@@ -132,6 +132,7 @@ Problems seen while installing macOS Sequoia on the reference machine, and what 
 | **OpenCore menu waits for a key forever** at every boot | Set `Misc` > `Boot` > `Timeout` to `5` in `config.plist`; with `0` the menu has no countdown. [Details](docs/TROUBLESHOOTING.md#opencore-menu-waits-for-a-key-forever) |
 | **A game using OpenGL freezes the screen** (seen with SuperTuxKart up to `v0056`) | Install `v0057` or newer: the same game runs on OpenGL at 115.7 to 118.2 frames per second. [Details](docs/TROUBLESHOOTING.md#a-game-using-opengl-freezes-the-screen) |
 | **The screen freezes under heavy load** (seen with a page of very large photos, up to `v0059`) | Install `v0060` or newer. [Details](docs/TROUBLESHOOTING.md#the-screen-freezes-under-heavy-load) |
+| **Gray gradients show in 3 or 4 bands** on a 6-bit panel | Install `v0064` or newer and add `-rmbdither` to the boot-args. [Details](docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands) |
 | The graphics driver installer stops, or macOS does not boot after it | [Common problems](docs/INSTALL.md#common-problems) and [If it does not boot](docs/INSTALL.md#if-it-does-not-boot) |
 
 Full guide: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. The driver installation command by command, with the way back: **[Installing the driver by hand](docs/MANUAL-INSTALL.md)**.
@@ -153,7 +154,7 @@ Full guide: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. The drive
 
 ## Capabilities & Milestone Matrix
 
-> **Patch numbering note:** The kext log label (`kext patch 00NN`) exists from patch `0016` on and follows the patch number up to `0028` (patch `0018` keeps label `0017`); it diverges from `0028b` onward across the **60 patch files** (`0001`–`0060`). `0047` is kext label `0041`; `0049` adds the authorship notice, `0050` sets kext label `0042` and `0051` (PCI revision `C2`, Ryzen 3 7320U) sets kext label `0043`; `0052` to `0059` keep it, and `0060` sets kext label `0060`. See [`docs/porte-610m/patches/README.md`](docs/porte-610m/patches/README.md) for the label after each patch and [`CHANGELOG.md`](CHANGELOG.md) for the history.
+> **Patch numbering note:** The kext log label (`kext patch 00NN`) exists from patch `0016` on and follows the patch number up to `0028` (patch `0018` keeps label `0017`); it diverges from `0028b` onward across the **61 patch files** (`0001`–`0061`). `0047` is kext label `0041`; `0049` adds the authorship notice, `0050` sets kext label `0042` and `0051` (PCI revision `C2`, Ryzen 3 7320U) sets kext label `0043`; `0052` to `0059` keep it, `0060` sets kext label `0060` and `0061` sets kext label `0061`. See [`docs/porte-610m/patches/README.md`](docs/porte-610m/patches/README.md) for the label after each patch and [`CHANGELOG.md`](CHANGELOG.md) for the history.
 
 | Capability | Status | Kext Label |
 |---|---|---|
@@ -175,6 +176,7 @@ The features below came after label `0043`, which patches `0052` to `0059` keep,
 | **Sensors** (`-rmbsensors`): die temperature, GFX and fabric clocks in the `RMBSensors` dictionary | ✅ | `0056`, `0059` | `v0056` |
 | **OpenGL 4.1 games** (SuperTuxKart 1.5 at 115.7 to 118.2 frames per second, 0 hangs) | ✅ | `0057` | `v0057` |
 | **Interrupts under heavy load** (about 710,000 Metal command buffers, 0 errors) | ✅ | `0060` | `v0060` |
+| **Smooth gradients on 6-bit panels** (`-rmbdither`): 6-bit spatial dithering in the display engine, [before and after](docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands) | ✅ | `0061` | `v0064` |
 
 ---
 
@@ -218,7 +220,7 @@ OpenCore (EFI/OC)
  │   └─ ATY,bin_image: native Mendocino VBIOS (102-MENDOCINO-006, 46,592 bytes)
  │                     with PCIR header device-id patched to 73ff
  ├─ boot-args: rmbstage=3 -rmbfbstubs -rmbirqauto -rmbgopfb -rmbpcalloc7e -rmbagdc -rmbgopflip -rmbgoplinear
- └─ Lilu + RembrandtGfx (60 patches over upstream 87a01b5)
+ └─ Lilu + RembrandtGfx (61 patches over upstream 87a01b5)
      ├─ stage 3: GPU firmware, memory & graphics core initialized per Linux amdgpu
      ├─ 4a: framebuffers registered & Apple hardware accelerator enabled
      ├─ gopfb: internal panel inherits UEFI GOP mode without Apple DAL, wired via AGDC + HUBP0 linear flip
@@ -240,7 +242,7 @@ OpenCore (EFI/OC)
 | [`docs/tree.md`](docs/tree.md) | The OpenCore EFI folder of the reference machine as a tree: what each file is for and which ones the Radeon 610M needs |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Hackintosh troubleshooting: problems during the macOS Sequoia installation and what to do |
 | [`docs/porte-610m/`](docs/porte-610m/) | The port: patch series, build and lab scripts, research tools and generated tables, with an index in [`docs/porte-610m/README.md`](docs/porte-610m/README.md) |
-| [`docs/porte-610m/patches/`](docs/porte-610m/patches/) | All 60 patches in the series, applicable via `git am` onto upstream `87a01b5`; [index](docs/porte-610m/patches/README.md) with date, subject and kext label of each |
+| [`docs/porte-610m/patches/`](docs/porte-610m/patches/) | All 61 patches in the series, applicable via `git am` onto upstream `87a01b5`; [index](docs/porte-610m/patches/README.md) with date, subject and kext label of each |
 | [`docs/porte-610m/setup/build-mac.sh`](docs/porte-610m/setup/build-mac.sh) | Builds the kext natively on macOS 15.8.1 |
 | [`docs/porte-610m/setup/`](docs/porte-610m/setup/) | The other build script (milestones M1 to M3 on Linux) and the lab scripts that armed, booted and checked each stage on the development machine ([index](docs/porte-610m/setup/README.md)) |
 | [`docs/porte-610m/tools/`](docs/porte-610m/tools/) | Research tools: video BIOS and firmware readers, Linux register header tools, display table generators, the IP discovery parser test and the log cutter ([index](docs/porte-610m/tools/README.md)) |
@@ -279,4 +281,6 @@ Copyright (C) 2026 Roger Luft. Licensed under the [GPL-2.0](LICENSE): copies, fo
 
 ---
 
-RECOMMENDATION: To make research, lookups and fast switching between models, programs and agents easier — try building incredible automations with proactive, reactive agents — I use and recommend, as an extension developer and contributor, RAYCAST for Windows/Mac: https://raycast.com/?via=rlufree
+And give Raycast a try! Raycast Pro — exclusive promo link: **[FREE TRIAL](https://www.raycast.com/pricing?via=rlpromo&plan=pro&subscription_interval=month#pricing)** — subscriptions through this link help sustain the project's development and technical support.
+
+<a href="https://www.raycast.com/pricing?via=rlpromo&plan=pro_plus&subscription_interval=year#pricing"><img src="https://fz1sd71lwhbqy6sh.public.blob.vercel-storage.com/press/images/logo/raycast-appicon.png?download=1" width="48" height="48" alt="Raycast"></a>

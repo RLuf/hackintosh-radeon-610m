@@ -62,13 +62,14 @@ Cada passo explicado, com os requisitos e os problemas comuns: **[guia passo a p
 
 **Que arquivo vai em que lugar?** A pasta EFI do OpenCore da máquina de referência, arquivo por arquivo, com a função de cada um: **[estrutura da EFI](docs/tree.md)** (em inglês).
 
-Três recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
+Quatro recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
 
 | Boot-arg | O que faz | Desde |
 |---|---|---|
 | `-rmbvcn` | Vídeo H.264 e HEVC por hardware | `v0053`, automático a partir da `v0058` |
 | `-rmbvblsync` | Relógio de quadros no retraço vertical da tela, medido em 60,00 por segundo | `v0054` |
 | `-rmbsensors` | Temperatura e clocks da GPU no I/O Registry | `v0056` |
+| `-rmbdither` | Degradês lisos em telas de 6 bits por cor | `v0064` |
 
 > [!WARNING]
 > **Driver experimental, no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
@@ -93,7 +94,7 @@ Em **26 de novembro de 2026**, a renderização 3D com **Metal** e a **tela comp
 
 O macOS não traz suporte à AMD Mendocino (`GC 10.3.7`), e os projetos da comunidade para APUs AMD, como o NootedRed (Vega) e o Radeonized (680M), não atendem a 610M.
 
-Este projeto aplica uma **série de 60 patches** sobre o **RembrandtGfx**, um plugin do [Lilu](https://github.com/acidanthera/Lilu), para adaptar em tempo de execução os drivers da Apple para a **Navi 23** à Radeon 610M.
+Este projeto aplica uma **série de 61 patches** sobre o **RembrandtGfx**, um plugin do [Lilu](https://github.com/acidanthera/Lilu), para adaptar em tempo de execução os drivers da Apple para a **Navi 23** à Radeon 610M.
 
 ### O que foi medido
 
@@ -132,6 +133,7 @@ Os vídeos saem no YouTube um por dia, às 14h de Brasília, de 30/12/2026 a 08/
 | **Ícones embaralhados** no Ryzen 3 7320U | Instale a `v0052` ou mais nova. [Issue 8](https://github.com/RLuf/hackintosh-radeon-610m/issues/8) |
 | **Jogo em OpenGL trava a tela** (até a `v0056`) | Instale a `v0057` ou mais nova. [Detalhes](docs/TROUBLESHOOTING.md#a-game-using-opengl-freezes-the-screen) |
 | **A tela trava sob carga pesada** (até a `v0059`) | Instale a `v0060` ou mais nova. [Detalhes](docs/TROUBLESHOOTING.md#the-screen-freezes-under-heavy-load) |
+| **Degradê cinza em 3 ou 4 faixas** em tela de 6 bits | Instale a `v0064` ou mais nova e acrescente `-rmbdither` aos boot-args. [Detalhes](docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands) |
 
 Guia completo, em inglês: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. Instalação do driver comando a comando: **[Installing the driver by hand](docs/MANUAL-INSTALL.md)**.
 
@@ -149,4 +151,6 @@ Copyright (C) 2026 Roger Luft. Licença [GPL-2.0](LICENSE): cópias, forks e ree
 
 ---
 
-RECOMMENDATION: To make research, lookups and fast switching between models, programs and agents easier — try building incredible automations with proactive, reactive agents — I use and recommend, as an extension developer and contributor, RAYCAST for Windows/Mac: https://raycast.com/?via=rlufree
+And give Raycast a try! Raycast Pro — exclusive promo link: **[FREE TRIAL](https://www.raycast.com/pricing?via=rlpromo&plan=pro&subscription_interval=month#pricing)** — subscriptions through this link help sustain the project's development and technical support.
+
+<a href="https://www.raycast.com/pricing?via=rlpromo&plan=pro_plus&subscription_interval=year#pricing"><img src="https://fz1sd71lwhbqy6sh.public.blob.vercel-storage.com/press/images/logo/raycast-appicon.png?download=1" width="48" height="48" alt="Raycast"></a>

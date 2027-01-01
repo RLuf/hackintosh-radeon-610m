@@ -89,7 +89,10 @@ jobs:
       - name: Release notes (from the CHANGELOG)
         if: github.event_name != 'pull_request'
         env:
-          RECOMMENDATION: "RECOMMENDATION: To make research, lookups and fast switching between models, programs and agents easier — try building incredible automations with proactive, reactive agents — I use and recommend, as an extension developer and contributor, RAYCAST for Windows/Mac: https://raycast.com/?via=rlufree"
+          RECOMMENDATION: |-
+            And give Raycast a try! Raycast Pro — exclusive promo link: **[FREE TRIAL](https://www.raycast.com/pricing?via=rlpromo&plan=pro&subscription_interval=month#pricing)** — subscriptions through this link help sustain the project's development and technical support.
+
+            <a href="https://www.raycast.com/pricing?via=rlpromo&plan=pro_plus&subscription_interval=year#pricing"><img src="https://fz1sd71lwhbqy6sh.public.blob.vercel-storage.com/press/images/logo/raycast-appicon.png?download=1" width="48" height="48" alt="Raycast"></a>
         run: |
           set -eu
           bash tools/release-notes.sh "$TAG" CHANGELOG.md docs/porte-610m/patches > notes.md

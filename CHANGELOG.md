@@ -5,6 +5,29 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v0064] - 2027-01-01
+
+Smooth gradients on 6-bit panels, with the optional boot-arg `-rmbdither`. The driver has 61 patches and kext log label `0061`; without the boot-arg it works as in `v0060`.
+
+![Before and after: a gray gradient on a 6-bit panel, without and with 6-bit dithering](https://github.com/RLuf/hackintosh-radeon-610m/raw/v0064/docs/gradient-6-bit-before-after.png)
+
+*Top row: real screenshots before and with the patch. They look the same because they are taken before the panel step. The two rows below are calculated from them and show the output of that step; the last one has the contrast raised 8 times. They are not photos of the screen.*
+
+### 6-bit spatial dithering (2027-01-01)
+
+- Patch `0061`, boot-arg `-rmbdither`: turns on 6-bit spatial dithering in the display engine, with the values Linux uses for a 6-bit panel (`DITHER_OPTION_SPATIAL6`). Fixes gray gradients that show in 3 or 4 bands.
+- Cause, read in the driver log on the Lenovo 82X5 (panel BOE `NT156WHM-N44`): the link to the panel runs at 6 bits per color and the firmware leaves the dithering set for 8 bits, `FMT_BIT_DEPTH_CONTROL` `0x911`.
+- Tested on the Lenovo 82X5 (Ryzen 5 7520U, macOS 15.8.5) with the kext built there from the series `0001` to `0061` (SHA-256 `78daa7aaa5cf5eb4d0ac0ace00c5df35bc1279740e547b9cc581e1a3a05a2f98`): the register reads back `0xc123`, the header of System Settings > Displays is a continuous gradient on the screen, and the driver log has no GPU restart.
+- The driver logs the values the firmware left before it writes, and writes only to the five registers of this step. Without the boot-arg they are neither read nor written.
+- How to turn it on: [Gray gradients show in bands](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands).
+- The kext log label goes from `0060` to `0061` (`stage 3: kext patch 0061`). Patch `0061` is in release `v0064`: release `v0061` is a documentation release with 60 patches.
+
+### Documentation (2027-01-01)
+
+- `README.md`, `README.pt-BR.md`, `docs/INSTALL.md` and `docs/TROUBLESHOOTING.md`: the new boot-arg, with the figure. `AUTHORS.md`, `CREDITS.md`, `docs/porte-610m/` and `docs/MANUAL-INSTALL.md`: patch count, index and example version.
+- `docs/porte-610m/patches/README.md`: the patch count of the introduction, which still said 59.
+- `.github/workflows/release.yml` and both READMEs: new closing text.
+
 ## [v0063] - 2026-12-30
 
 Documentation release: the driver is the one of `v0060` (60 patches, kext log label `0060`). The installer has the new repository address.
