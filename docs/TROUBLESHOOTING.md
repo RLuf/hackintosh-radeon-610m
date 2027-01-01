@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Hackintosh troubleshooting: installing and running macOS Sequoia
 
-What to do when the macOS Sequoia installation, started from Apple's recovery through OpenCore, stops or seems to freeze, and when the screen freezes with the Radeon 610M driver running. Observed on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M), whose installation finished on December 22, 2026.
+What to do when the macOS Sequoia installation, started from Apple's recovery through OpenCore, stops or seems to freeze, and when the screen freezes or shows gradients in bands with the Radeon 610M driver running. Observed on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M), whose installation finished on December 22, 2026.
 
 Five of these problems in one video, *Five things that stop the installation, and what fixed each one*: [English](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/video/radeon610m-install-troubleshooting-en.mp4) · [YouTube](https://youtu.be/sQi3ojADHBY) (from January 3, 2027); [Portuguese](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/video/radeon610m-install-troubleshooting-pt.mp4) · [YouTube](https://youtu.be/AcYzOSucDp0) (from January 8, 2027).
 
@@ -15,6 +15,7 @@ Five of these problems in one video, *Five things that stop the installation, an
 | [OpenCore menu waits for a key forever](#opencore-menu-waits-for-a-key-forever) at every boot | Set `Misc` > `Boot` > `Timeout` to `5` in `config.plist` |
 | [A game using OpenGL freezes the screen](#a-game-using-opengl-freezes-the-screen) | Install `v0057` or newer |
 | [The screen freezes under heavy load](#the-screen-freezes-under-heavy-load) | Install `v0060` or newer |
+| [Gray gradients show in bands](#gray-gradients-show-in-bands) on a 6-bit panel | Install `v0064` or newer and add `-rmbdither` to the boot-args |
 
 For other problems with the graphics driver and its installer, see [Common problems](INSTALL.md#common-problems) in the installation guide.
 
@@ -152,6 +153,48 @@ sudo plutil -replace Misc.Boot.Timeout -integer 5 /Volumes/EFI/EFI/OC/config.pli
 **What was measured.** With `v0060` on the same machine, about 710,000 Metal command buffers completed under a load generator with 0 errors. The same photos, a WebGL 2 page and Apple Maps open together ran for 4 minutes in Firefox and 3 min 46 s in Chrome with no error line in the driver log.
 
 **If it still freezes.** Open an [issue](https://github.com/RLuf/hackintosh-radeon-610m/issues) with the release installed, the macOS version, the program in use, `/private/var/log/rmb-msgbuf.log` and any `.gpuRestart` file from `/Library/Logs/DiagnosticReports`.
+
+---
+
+## Gray gradients show in bands
+
+**Symptom.** A soft gradient shows as 3 or 4 flat bands instead of a continuous tone. Seen on the reference machine in the gray header of **System Settings** > **Displays**, with any color profile. A screenshot of the same window is smooth, because it is taken before the step that causes the bands.
+
+![Before and after: the header of System Settings > Displays cut to 6 bits per color, without and with 6-bit dithering](gradient-6-bit-before-after.png)
+
+*Calculated from a real screenshot: the same pixels sent to a 6-bit panel without and with 6-bit spatial dithering. The bottom row has the contrast raised 8 times. It is not a photo of the screen.*
+
+**Cause.** The panel (BOE `NT156WHM-N44`) has 6 bits, 64 levels, per color, and the image has 8. Dithering mixes neighboring pixels to hide the difference. Read in the driver log on the reference machine: the link to the panel runs at 6 bits per color, and the firmware leaves the dithering of the display engine on, but set for 8 bits (`FMT_BIT_DEPTH_CONTROL` `0x911`), which does nothing for a 6-bit panel.
+
+**What to do.**
+
+1. Install [`v0064`](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0064) or newer.
+2. With the EFI partition mounted (replace `EFI` with the name your EFI partition has under `/Volumes`), keep a copy of `config.plist` and add `-rmbdither` to the boot-args:
+
+   ```bash
+   P=/Volumes/EFI/EFI/OC/config.plist
+   K=:NVRAM:Add:7C436110-AB2A-4BBB-A880-FE41995C9F82:boot-args
+   cp "$P" ~/config-before-dither.plist
+   sudo /usr/libexec/PlistBuddy -c "Set $K $(/usr/libexec/PlistBuddy -c "Print $K" "$P") -rmbdither" "$P"
+   /usr/libexec/PlistBuddy -c "Print $K" "$P"
+   ```
+
+3. Restart and check the log:
+
+   ```bash
+   grep "gopfb: dither" /private/var/log/rmb-msgbuf.log | tail -2
+   ```
+
+   On the reference machine it prints:
+
+   ```text
+   gopfb: dither: found FMT0 CONTROL 1300 BIT_DEPTH_CONTROL 911 (truncate 1 depth 1, spatial 1 depth 1, temporal 0) SEEDS 0 99 dd; OPP 0; DP0 PIXEL_FORMAT 0 (component depth 0)
+   gopfb: dither: 6-bit spatial dithering ON, FMT0 BIT_DEPTH_CONTROL reads c123
+   ```
+
+The installer writes the standard boot-args, so add `-rmbdither` again after running it. To turn the feature off, take the word out and restart. `-rmbdither` is for panels with 6 bits per color.
+
+**Tested on.** Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U), BOE `NT156WHM-N44`, 1366x768, macOS Sequoia 15.8.5: with the boot-arg the header is a continuous gradient on the screen.
 
 ---
 

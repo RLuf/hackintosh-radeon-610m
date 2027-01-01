@@ -1,0 +1,176 @@
+From f6dec2688fd2783809fc9871fe1f2a3415b436a1 Mon Sep 17 00:00:00 2001
+From: Roger Luft <74881309+RLuf@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 04:43:06 +0000
+Subject: [PATCH] 610m: -rmbdither turns on 6-bit spatial dithering on the
+ panel
+
+The panel of the Lenovo 82X5 (BOE NT156WHM-N44) has 6 bits per color, 64
+levels. In a screenshot of System Settings > Displays the gray of the
+header goes from (55,51,51) to (64,60,60) one 8-bit level at a time; cut to
+6 bits it is three wide bands and a thin one, the three tones seen on the
+screen. Linux hides this by dithering in the OPP for a 6 bpc stream
+(DITHER_OPTION_SPATIAL6, dc_resource.c). On the gopfb route the mode is
+inherited from the firmware and no patch programmed the FMT block.
+
+With the boot-arg -rmbdither the tick thread, once OTG0 is on and stage 3
+is armed:
+
+- logs FMT0_FMT_CONTROL, FMT_BIT_DEPTH_CONTROL, the dither seeds, the OPP
+  that feeds OTG0 and DP0_DP_PIXEL_FORMAT as the firmware left them;
+- with OPP 0 and a 6 or 8 bpc link, programs the values of
+  opp1_set_truncation and opp1_set_spatial_dither (dcn10_opp.c):
+  FMT_BIT_DEPTH_CONTROL 0xc123 in the fields they own, frame counter 0,
+  seeds 0;
+- reads the register back, up to 10 writes, and logs the result.
+
+mmioWrite gains one rule for 0x4d00..0x4d04 (0x34C0 + 0x1840..0x1844 of
+dcn_3_1_6_offset.h), open only while that function runs. The argument is
+for 6-bit panels.
+
+Log: 'gopfb: dither: found FMT0 ...' and 'gopfb: dither: 6-bit spatial
+dithering ON, FMT0 BIT_DEPTH_CONTROL reads ...'.
+
+Without the boot-arg no FMT register is read or written. The kext log
+label goes from 0060 to 0061.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+SPDX-License-Identifier: GPL-2.0-only
+Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
+Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
+
+ src/RembrandtGfx/display.cpp    | 51 +++++++++++++++++++++++++++++++++
+ src/RembrandtGfx/kern_start.cpp |  2 +-
+ src/RembrandtGfx/mmio.cpp       |  9 +++++-
+ src/RembrandtGfx/rmb.hpp        |  2 ++
+ 4 files changed, 62 insertions(+), 2 deletions(-)
+
+diff --git a/src/RembrandtGfx/display.cpp b/src/RembrandtGfx/display.cpp
+index 563fea5..437c06f 100644
+--- a/src/RembrandtGfx/display.cpp
++++ b/src/RembrandtGfx/display.cpp
+@@ -3606,10 +3606,59 @@ void vblWait() {
+ 	gVblLastNs = vblNowNs();
+ }
+ 
++// Patch 0061 (-rmbdither): spatial dithering to 6 bits per color on the inherited mode. A 6-bit panel
++// shows 64 levels per color: a gradient that macOS draws one 8-bit level at a time comes out in bands
++// 4 levels wide unless the OPP dithers. Nothing in the kext programmed the FMT block, so what the
++// firmware left there stayed. Same values as Linux for a 6 bpc stream (DITHER_OPTION_SPATIAL6 in
++// dc_resource.c, opp1_set_truncation and opp1_set_spatial_dither in dcn10_opp.c): truncation to 10 bits
++// with rounding, spatial dither depth 0 (6 bits), high-pass and RGB random on, frame random off (the
++// pattern does not move), temporal dither off, seeds 0. Registers and fields: dcn_3_1_6_offset.h and
++// dcn_3_1_6_sh_mask.h. The values found are logged before anything is written.
++bool gDither;
++void ditherApply() {
++	constexpr uint32_t D = 0x34C0, FmtControl = D + 0x1840, FmtBitDepth = D + 0x1841, FmtSeedR = D + 0x1842;
++	constexpr uint32_t Owned = 0x0001ff33;  // TRUNCATE_EN/MODE/DEPTH, SPATIAL_*, *_RANDOM_ENABLE, TEMPORAL_DITHER_EN
++	constexpr uint32_t Spatial6 = 0x0000c123;  // TRUNCATE_EN | MODE 1 | DEPTH 2 | SPATIAL_DITHER_EN | RGB_RANDOM | HIGHPASS_RANDOM
++	constexpr uint32_t FrameCounter = 0x00003f00;  // SPATIAL_DITHER_FRAME_COUNTER_MAX / BIT_SWAP
++	static uint32_t tries;
++	if (!gDither || !gMode.ok || !mmioAvailable() || !rmbStage3Armed() || !(mmioRead(D + 0x1b41) & 1))
++		return;  // asked again on the next tick
++	uint32_t ctl = mmioRead(FmtControl), bd = mmioRead(FmtBitDepth);
++	uint32_t src = (mmioRead(D + 0x1acb) >> 16) & 0xf;      // ODM0 OPTC_SEG0_SRC_SEL: the OPP that feeds OTG0
++	uint32_t fmt = mmioRead(D + 0x2109), depth = (fmt >> 24) & 7;  // DP0 DP_COMPONENT_DEPTH: 0 = 6, 1 = 8, 2 = 10 bpc
++	if (!tries)
++		LOG("gopfb: dither: found FMT0 CONTROL %x BIT_DEPTH_CONTROL %x (truncate %u depth %u, spatial %u depth %u, temporal %u) SEEDS %x %x %x; OPP %u; DP0 PIXEL_FORMAT %x (component depth %u)",
++		    ctl, bd, bd & 1, (bd >> 4) & 3, (bd >> 8) & 1, (bd >> 11) & 3, (bd >> 16) & 1, mmioRead(FmtSeedR), mmioRead(FmtSeedR + 1),
++		    mmioRead(FmtSeedR + 2), src, fmt, depth);
++	if (src != 0 || depth > 1 || ctl == 0xFFFFFFFF || bd == 0xFFFFFFFF) {
++		LOG("gopfb: dither: NOT applied (needs OPP 0 on OTG0 and a 6 or 8 bpc link)");
++		gDither = false;
++		return;
++	}
++	if (tries && (bd & Owned) == Spatial6) {
++		LOG("gopfb: dither: 6-bit spatial dithering ON, FMT0 BIT_DEPTH_CONTROL reads %x", bd);
++		gDither = false;
++		return;
++	}
++	if (tries++ == 10) {
++		LOG("gopfb: dither: FMT0 BIT_DEPTH_CONTROL still reads %x after 10 writes, giving up", bd);
++		gDither = false;
++		return;
++	}
++	gGopDitherWrites = true;
++	mmioWrite(FmtBitDepth, (bd & ~Owned) | (Spatial6 & 0x33));
++	mmioWrite(FmtControl, ctl & ~FrameCounter);
++	for (uint32_t i = 0; i < 3; i++)
++		mmioWrite(FmtSeedR + i, 0);
++	mmioWrite(FmtBitDepth, (bd & ~Owned) | Spatial6);
++	gGopDitherWrites = false;
++}
++
+ void tickThread(void *, wait_result_t) {
+ 	for (;;) {
+ 		vblWait();
+ 		gTicks++;
++		ditherApply();
+ 		if (gFlipOn && gFlipPtr && gMode.ok) {
+ 			uint64_t a = *reinterpret_cast<const volatile uint64_t *>(gFlipPtr);
+ 			if (a && a != gFlipLast) {
+@@ -4226,6 +4275,8 @@ void displayRouteGopFb(KernelPatcher &patcher, size_t index, mach_vm_address_t a
+ 	LOG("gopfb: HUBP0 flip on 'amtr' %s", gFlipOn ? "ON (only 0x3aca/0x3acb)" : "off");
+ 	gVblSync = gRouted && checkKernelArgument("-rmbvblsync");  // patch 0054
+ 	LOG("gopfb: tick %s", gVblSync ? "follows OTG0 V_BLANK_START (-rmbvblsync)" : "by timer (IOSleep)");
++	gDither = gRouted && checkKernelArgument("-rmbdither");  // patch 0061
++	LOG("gopfb: 6-bit dithering %s", gDither ? "asked (-rmbdither)" : "not asked, FMT0 untouched");
+ 	// Patch 0028c: boot of 26/11 00:19 hung at 248.97 s in _engine_initialize -> _engine_vcn_fw_loaded
+ 	// (1 s timeout) while VTDecoderXPCService decoded video, then VMPT/SDMA0 never completed
+ 	// (POLL_REGMEM) and watchdogd panicked. The upstream guard (noVideoEngine, VideoToolbox in
+diff --git a/src/RembrandtGfx/kern_start.cpp b/src/RembrandtGfx/kern_start.cpp
+index c2f9ba0..34ddcea 100644
+--- a/src/RembrandtGfx/kern_start.cpp
++++ b/src/RembrandtGfx/kern_start.cpp
+@@ -1357,7 +1357,7 @@ static uint64_t stage3_ttl_hw_init(uint64_t a, uint64_t b, uint64_t c, uint64_t
+ 	}
+ 	gStage3Armed = true;
+ 	LOG("stage 3: preflight passed, hardware init allowed");
+-	LOG("stage 3: kext patch 0060 (Radeon 610M port by Roger Luft), built " __DATE__ " " __TIME__ "; forced RLC accept %s; asd %s; cam check %s; gart clean %s; utcl2 harvest %s; framebuffers %s; accelerator message 6 %s",
++	LOG("stage 3: kext patch 0061 (Radeon 610M port by Roger Luft), built " __DATE__ " " __TIME__ "; forced RLC accept %s; asd %s; cam check %s; gart clean %s; utcl2 harvest %s; framebuffers %s; accelerator message 6 %s",
+ 	    checkKernelArgument("-rmbacceptrlc") ? "ON (-rmbacceptrlc)" : "off",
+ 	    checkKernelArgument("-rmbsendasd") ? "sent (-rmbsendasd)" : "not sent",
+ 	    checkKernelArgument("-rmbcamcheck") ? "Apple's (-rmbcamcheck)" : "skipped",
+diff --git a/src/RembrandtGfx/mmio.cpp b/src/RembrandtGfx/mmio.cpp
+index 42b76e1..c4ea332 100644
+--- a/src/RembrandtGfx/mmio.cpp
++++ b/src/RembrandtGfx/mmio.cpp
+@@ -84,6 +84,13 @@ static bool gopFlipMayWrite(uint32_t reg) {
+ 	return gGopFlipWrites && rmbStage() == 3 && rmbStage3Armed() && (reg == 0x3aca || reg == 0x3acb || reg == 0x3aa6 || reg == 0x3aa7);  // + HUBP0 ADDR/TILING_CONFIG (0040)
+ }
+ 
++// Patch 0061 (-rmbdither): FMT0 of the OPP, FMT_CONTROL / FMT_BIT_DEPTH_CONTROL / FMT_DITHER_RAND_R,G,B_SEED
++// (0x34C0 + 0x1840..0x1844, dcn_3_1_6_offset.h). Open only while ditherApply (display.cpp) runs.
++bool gGopDitherWrites;
++static bool gopDitherMayWrite(uint32_t reg) {
++	return gGopDitherWrites && rmbStage() == 3 && rmbStage3Armed() && reg >= 0x4d00 && reg <= 0x4d04;
++}
++
+ // Patch 0055 (vcn.cpp self-test): MMHUB 2.3 MMVM_INVALIDATE_ENG17_REQ (0x1A000 + 0xa89), the engine
+ // Linux keeps for CPU flushes (gmc_v10_0_flush_vm_hub). Only while the self-test runs.
+ bool gVcnSelfTestWrite;
+@@ -92,7 +99,7 @@ static bool vcnMayWrite(uint32_t reg) {
+ }
+ 
+ void mmioWrite(uint32_t reg, uint32_t value) {
+-	if (rmbProbe() && !stage2MayWrite(reg, value) && !stage3MayWrite(reg) && !gopFlipMayWrite(reg) && !vcnMayWrite(reg)) {  // stages 1-3: only what the stage lists
++	if (rmbProbe() && !stage2MayWrite(reg, value) && !stage3MayWrite(reg) && !gopFlipMayWrite(reg) && !gopDitherMayWrite(reg) && !vcnMayWrite(reg)) {  // stages 1-3: only what the stage lists
+ 		static uint32_t dropped;
+ 		if (dropped++ < 40)
+ 			LOG("mmio: stage %u dropped write %x = %x (#%u)", rmbStage(), reg, value, dropped);
+diff --git a/src/RembrandtGfx/rmb.hpp b/src/RembrandtGfx/rmb.hpp
+index 517908a..10f966c 100644
+--- a/src/RembrandtGfx/rmb.hpp
++++ b/src/RembrandtGfx/rmb.hpp
+@@ -62,6 +62,8 @@ void mmioWrite(uint32_t reg, uint32_t value);
+ // Patch 0038: set by display.cpp (gopfb) with -rmbgopflip; lets stage 3 write HUBP0's primary surface
+ // address (0x3aca/0x3acb) and nothing else of the display engine. Defined in mmio.cpp.
+ extern bool gGopFlipWrites;
++// Patch 0061: the same for FMT0 (0x4d00..0x4d04), true only while -rmbdither programs it.
++extern bool gGopDitherWrites;
+ void applyGcGolden();
+ void haltGfxEngines(const char *why);
+ void smuExitReset(const char *tag);
+-- 
+2.43.0
+
