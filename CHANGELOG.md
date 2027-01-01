@@ -11,7 +11,7 @@ Smooth gradients on 6-bit panels, with the optional boot-arg `-rmbdither`. The d
 
 ![Before and after: a gray gradient on a 6-bit panel, without and with 6-bit dithering](https://github.com/RLuf/hackintosh-radeon-610m/raw/v0064/docs/gradient-6-bit-before-after.png)
 
-*Calculated from a real screenshot of System Settings > Displays; the bottom row has the contrast raised 8 times. It is not a photo of the screen.*
+*Top row: real screenshots before and with the patch. They look the same because they are taken before the panel step. The two rows below are calculated from them and show the output of that step; the last one has the contrast raised 8 times. They are not photos of the screen.*
 
 ### 6-bit spatial dithering (2027-01-01)
 
