@@ -63,7 +63,7 @@ This laptop also starts Linux, so its EFI partition holds the Linux boot folders
 
 ## The Radeon 610M part
 
-On a macOS Sequoia that already boots through OpenCore, the driver adds three things:
+On a macOS Sequoia or macOS Tahoe that already boots through OpenCore, the driver adds three things:
 
 | Where | What |
 |---|---|
@@ -72,6 +72,19 @@ On a macOS Sequoia that already boots through OpenCore, the driver adds three th
 | `config.plist` > `DeviceProperties` and `boot-args` | the video BIOS, the device ID and the driver's boot-args, listed in [Step 4 of the installation guide](INSTALL.md#step-4--install) |
 
 `install-610m.sh --apply` does all of it and first copies the EFI. When there is room, it also leaves the previous `EFI/OC` in the same partition as `EFI/OC-backup-610m`. With `--power`, it adds `MendocinoPowerManagement.kext` (Ryzen 5 7520U only).
+
+## macOS Tahoe 26
+
+The same laptop starts macOS Tahoe 26.7.5 from a second OpenCore folder. Next to what is listed above, macOS 26 takes:
+
+| Where | What | Mark |
+|---|---|---|
+| `config.plist` > `Kernel` > `Patch` | The AMD kernel patches in their macOS 26 form; [fzmacinstall](https://github.com/RLuf/fzmacinstall) writes them | `[boot]` |
+| `boot-args` | `-rmbgfxbeta`, which lets `RembrandtGfx.kext` load on macOS 26; the installer adds it | `[610M]` |
+| `ACPI/SSDT-PNLF-FZ.aml` and the boot-arg `-rmbgopbl` | Brightness control of the internal panel; `install-610m.sh --brightness --apply` puts both in place | `[610M]` |
+| `Kexts/SimpleHDA.kext`, after `AppleALC.kext`, with `DisableLinkeditJettison` on | Sound: macOS 26 has no `AppleHDA` | `[laptop]` |
+
+The steps are in [macOS Tahoe 26](INSTALL.md#macos-tahoe-26) of the installation guide.
 
 ## Notes for another laptop
 

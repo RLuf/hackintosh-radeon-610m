@@ -5,9 +5,9 @@
 
 **AMD Mendocino · macOS Sequoia e Tahoe · Ryzen 7520U/7320U**
 
-**Homologado por Roger Luft, autor do porte da Radeon 610M, no Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) e 15.8.5 (24H350).**
+**Homologado por Roger Luft, autor do porte da Radeon 610M, no Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) e 15.8.5 (24H350), e macOS Tahoe 26.7.5 (25G450).**
 
-**macOS Tahoe 26: em testes, à espera de uma versão estável.**
+**macOS Tahoe 26: estável a partir da `v0065`, com Metal, som e brilho da tela. [Como configurar](docs/INSTALL.md#macos-tahoe-26) (em inglês).**
 
 **[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) · [Testes](#testes) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
 
@@ -19,17 +19,17 @@
 
 ## A Radeon 610M funciona no macOS?
 
-**Sim, desde 26 de novembro de 2026.** Este driver para Hackintosh dá à **AMD Radeon 610M** aceleração gráfica com Metal no **macOS Sequoia**, em notebooks com **Ryzen 5 7520U** e, a partir da `v0043`, com **Ryzen 3 7320U**. Para instalar, veja a [Instalação](#instalação), logo abaixo.
+**Sim, desde 26 de novembro de 2026.** Este driver para Hackintosh dá à **AMD Radeon 610M** aceleração gráfica com Metal no **macOS Sequoia** e, a partir da `v0065`, no **macOS Tahoe 26**, em notebooks com **Ryzen 5 7520U** e, a partir da `v0043`, com **Ryzen 3 7320U**. Para instalar, veja a [Instalação](#instalação), logo abaixo.
 
 Notebooks em que ele já rodou:
 
-| Notebook | Processador | macOS Sequoia | Fonte |
+| Notebook | Processador | macOS | Fonte |
 |---|---|---|---|
-| **Lenovo IdeaPad 1 82X5** | Ryzen 5 7520U | 15.8.1 e 15.8.5 | Máquina de referência do porte |
-| **HP 14-em0021la** | Ryzen 5 7520U | 15.8.3 | [Issue 1](https://github.com/RLuf/hackintosh-radeon-610m/issues/1) |
+| **Lenovo IdeaPad 1 82X5** | Ryzen 5 7520U | Sequoia 15.8.1 e 15.8.5, Tahoe 26.7.5 | Máquina de referência do porte |
+| **HP 14-em0021la** | Ryzen 5 7520U | Sequoia 15.8.3 | [Issue 1](https://github.com/RLuf/hackintosh-radeon-610m/issues/1) |
 | **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue 27](https://github.com/RLuf/hackintosh-radeon-610m/issues/27) |
-| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue 3](https://github.com/RLuf/hackintosh-radeon-610m/issues/3) |
-| **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue 6](https://github.com/RLuf/hackintosh-radeon-610m/issues/6) |
+| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | Sequoia 15.8.3 | [Issue 3](https://github.com/RLuf/hackintosh-radeon-610m/issues/3) |
+| **HP 15 (8DC9)** | Ryzen 3 7320U | Sequoia 15.8.4 | [Issue 6](https://github.com/RLuf/hackintosh-radeon-610m/issues/6) |
 
 ---
 
@@ -39,8 +39,8 @@ Um instalador faz o trabalho: detecta a GPU, monta a BIOS de vídeo, copia o kex
 
 | Seu computador hoje | O que fazer |
 |---|---|
-| **Ainda sem macOS** (só Linux ou Windows) | Comece pelo [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): a partir do Linux, ele prepara um disco com o recovery da Apple e uma EFI do OpenCore gerada para o seu hardware. Com o macOS Sequoia instalado, volte aqui para o driver de vídeo. Ainda no Linux, guarde em um pendrive a tabela da BIOS de vídeo deste computador, porque o instalador do driver precisa dela quando o macOS não a publica: `sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin` |
-| **O macOS Sequoia já inicia pelo OpenCore** | Instale o driver com os três passos abaixo. |
+| **Ainda sem macOS** (só Linux ou Windows) | Comece pelo [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): a partir do Linux, ele prepara um disco com o recovery da Apple e uma EFI do OpenCore gerada para o seu hardware. Com o macOS instalado, volte aqui para o driver de vídeo. Ainda no Linux, guarde em um pendrive a tabela da BIOS de vídeo deste computador, porque o instalador do driver precisa dela quando o macOS não a publica: `sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin` |
+| **O macOS Sequoia ou o Tahoe já inicia pelo OpenCore** | Instale o driver com os três passos abaixo. |
 | **Já tem uma versão mais antiga deste driver** | Baixe a release mais recente e siga os mesmos três passos. |
 
 ### Instale o driver em três passos
@@ -56,13 +56,13 @@ Um instalador faz o trabalho: detecta a GPU, monta a BIOS de vídeo, copia o kex
 
 3. Reinicie e entre na sua conta. Cerca de um minuto depois, um relatório abre na tela dizendo se o driver subiu.
 
-Para voltar à EFI de antes do driver: `bash install-610m.sh --undo`. No Ryzen 5 7520U, `bash install-610m.sh --power --apply` instala também o módulo de energia da CPU.
+Para voltar à EFI de antes do driver: `bash install-610m.sh --undo`. No Ryzen 5 7520U, `bash install-610m.sh --power --apply` instala também o módulo de energia da CPU. `bash install-610m.sh --brightness --apply` instala também o controle de brilho da tela interna. No macOS Tahoe o instalador acrescenta sozinho o boot-arg que o macOS 26 pede; o som e o resto da configuração do Tahoe estão em [macOS Tahoe 26](docs/INSTALL.md#macos-tahoe-26) (em inglês).
 
 Cada passo explicado, com os requisitos e os problemas comuns: **[guia passo a passo](docs/INSTALL.md)** (em inglês).
 
 **Que arquivo vai em que lugar?** A pasta EFI do OpenCore da máquina de referência, arquivo por arquivo, com a função de cada um: **[estrutura da EFI](docs/tree.md)** (em inglês).
 
-Quatro recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
+Cinco recursos são opcionais e vêm desligados. Cada um é ligado por um boot-arg:
 
 | Boot-arg | O que faz | Desde |
 |---|---|---|
@@ -70,6 +70,7 @@ Quatro recursos são opcionais e vêm desligados. Cada um é ligado por um boot-
 | `-rmbvblsync` | Relógio de quadros no retraço vertical da tela, medido em 60,00 por segundo | `v0054` |
 | `-rmbsensors` | Temperatura e clocks da GPU no I/O Registry | `v0056` |
 | `-rmbdither` | Degradês lisos em telas de 6 bits por cor | `v0064` |
+| `-rmbgopbl` | Controle de brilho da tela interna, junto com o `SSDT-PNLF-FZ.aml` (opção `--brightness` do instalador) | `v0065` |
 
 > [!WARNING]
 > **Driver experimental, no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
@@ -94,7 +95,7 @@ Em **26 de novembro de 2026**, a renderização 3D com **Metal** e a **tela comp
 
 O macOS não traz suporte à AMD Mendocino (`GC 10.3.7`), e os projetos da comunidade para APUs AMD, como o NootedRed (Vega) e o Radeonized (680M), não atendem a 610M.
 
-Este projeto aplica uma **série de 61 patches** sobre o **RembrandtGfx**, um plugin do [Lilu](https://github.com/acidanthera/Lilu), para adaptar em tempo de execução os drivers da Apple para a **Navi 23** à Radeon 610M.
+Este projeto aplica uma **série de 63 patches** sobre o **RembrandtGfx**, um plugin do [Lilu](https://github.com/acidanthera/Lilu), para adaptar em tempo de execução os drivers da Apple para a **Navi 23** à Radeon 610M.
 
 ### O que foi medido
 
@@ -134,6 +135,9 @@ Os vídeos saem no YouTube um por dia, às 14h de Brasília, de 30/12/2026 a 08/
 | **Jogo em OpenGL trava a tela** (até a `v0056`) | Instale a `v0057` ou mais nova. [Detalhes](docs/TROUBLESHOOTING.md#a-game-using-opengl-freezes-the-screen) |
 | **A tela trava sob carga pesada** (até a `v0059`) | Instale a `v0060` ou mais nova. [Detalhes](docs/TROUBLESHOOTING.md#the-screen-freezes-under-heavy-load) |
 | **Degradê cinza em 3 ou 4 faixas** em tela de 6 bits | Instale a `v0064` ou mais nova e acrescente `-rmbdither` aos boot-args. [Detalhes](docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands) |
+| **Sem aceleração gráfica no macOS Tahoe 26** (até a `v0064`) | Instale a `v0065` ou mais nova: o instalador acrescenta o boot-arg que o macOS 26 pede. [Detalhes](docs/TROUBLESHOOTING.md#no-graphics-acceleration-on-macos-tahoe-26) |
+| **Sem som no macOS Tahoe 26** | O macOS 26 não traz o `AppleHDA`: acrescente o `SimpleHDA.kext` depois do `AppleALC.kext`. [Detalhes](docs/TROUBLESHOOTING.md#no-sound-on-macos-tahoe-26) |
+| **Sem controle de brilho** na tela interna | Instale a `v0065` ou mais nova com `--brightness`. [Detalhes](docs/TROUBLESHOOTING.md#no-brightness-control-for-the-internal-panel) |
 
 Guia completo, em inglês: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. Instalação do driver comando a comando: **[Installing the driver by hand](docs/MANUAL-INSTALL.md)**.
 

@@ -5,6 +5,7 @@
 #
 # Tests the whole flow of installer/install-610m.sh on a made-up machine: card detection and refusal,
 # the macOS build on record, the hooks check, both EFI backups, --apply, the post-boot check and --undo;
+# macOS Tahoe (Darwin 25) and --brightness;
 # and the one-command flow: the EFI partition found without the boot-path variable, the copy of the VFCT
 # table found when macOS does not publish it, the run as root, the restart offer and the check that runs
 # by itself at the first login after the restart (after-restart.sh).
@@ -65,7 +66,8 @@ ${4:+  |         $4}
 X
 }
 mk() { printf '#!/bin/bash\n%s\n' "$2" > "$T/bin/$1"; chmod +x "$T/bin/$1"; }
-mk uname '[ "$1" = -s ] && echo Darwin || { [ "$1" = -r ] && echo 24.6.0 || /usr/bin/uname "$@"; }'
+mk uname '[ "$1" = -s ] && echo Darwin || { [ "$1" = -r ] && cat '"$T"'/kernel || /usr/bin/uname "$@"; }'
+echo 24.6.0 > "$T/kernel"
 mk sw_vers "[ \"\$1\" = -buildVersion ] && cat '$T/build' || cat '$T/version'"
 mk sysctl "case \"\$*\" in *kern.boottime*) echo \"{ sec = \$(cat '$T/boot'), usec = 0 } Tue Dec 22 10:00:00 2026\" ;; *kern.bootargs*) cat '$T/bootargs' ;; esac"
 mk ioreg "case \"\$*\" in *AppleACPIPlatformExpert*) cat '$T/acpi.txt' ;; '-r -c IOAccelerator -d 1 -w0') cat '$T/accel' '$T/plug' ;; *IOAccelerator*) cat '$T/accel' ;; *) cat '$T/service.txt' ;; esac"
@@ -269,6 +271,34 @@ after; check "after --undo the check has nothing to do and removes its LaunchAge
 rm -rf "$TOOL"; : > "$TOOL"   # the folder for the kept copy cannot be made
 run --apply; check "the copy of the installer cannot be kept: the installation still finishes, warns and gives the way back from this folder" '[ $RC = 0 ] && has "could not keep a copy of the installer" && has "bash $T/pkg/installer/install-610m.sh --undo" && has "Done. The driver is in the EFI" && [ ! -e "$AG" ]'
 rm -f "$TOOL"; run --undo; check "(EFI back for the next case)" '[ $RC = 0 ] && [ "$(cksum < "$T/esp/EFI/OC/config.plist")" = "$ORIG" ]'
+
+echo "== macOS Tahoe (Darwin 25) and --brightness"
+registry 02100000 06150000 c1000000
+run; check "Darwin 24: the boot-arg for macOS 26 is not added" '[ $RC = 0 ] && ! has "rmbgfxbeta"'
+echo 26.7.5 > "$T/version"; echo 25G450 > "$T/build"; echo 25.6.0 > "$T/kernel"
+run
+check "build 25G450 on record, no hooks step" 'has "macOS build 25G450: on record" && ! has "== Driver hooks"'
+check "Darwin 25: -rmbgfxbeta goes after the working-state boot-args" 'has "boot-args: .*-rmbgoplinear -rmbgfxbeta$"'
+check "without --brightness: no SSDT and no -rmbgopbl" '! has "rmbgopbl" && ! has "SSDT-PNLF-FZ"'
+run --brightness
+check "--brightness, plain check: shows the SSDT and the boot-arg, writes nothing" '[ $RC = 0 ] && has "added SSDT-PNLF-FZ.aml in ACPI > Add" && has "boot-args: .*-rmbgfxbeta -rmbgopbl$" && [ ! -e "$T/esp/EFI/OC/ACPI" ] && [ "$(cksum < "$T/esp/EFI/OC/config.plist")" = "$ORIG" ]'
+run --brightness --apply
+check "--brightness --apply: the SSDT is in EFI/OC/ACPI, equal to the one of the package" '[ $RC = 0 ] && has "SSDT-PNLF-FZ.aml installed in EFI/OC/ACPI" && cmp -s "$T/pkg/installer/SSDT-PNLF-FZ.aml" "$T/esp/EFI/OC/ACPI/SSDT-PNLF-FZ.aml"'
+python3 -I -c 'import plistlib,sys; c=plistlib.load(open(sys.argv[1],"rb")); a=[e for e in c["ACPI"]["Add"] if e["Path"]=="SSDT-PNLF-FZ.aml"]; assert len(a)==1 and a[0]["Enabled"] is True; b=c["NVRAM"]["Add"]["7C436110-AB2A-4BBB-A880-FE41995C9F82"]["boot-args"].split(); assert b[-2:]==["-rmbgfxbeta","-rmbgopbl"] and b.count("-rmbgopbl")==1' "$T/esp/EFI/OC/config.plist"
+check "config.plist has one enabled ACPI entry for it and the two boot-args at the end" '[ $? = 0 ]'
+run --brightness --apply
+python3 -I -c 'import plistlib,sys; c=plistlib.load(open(sys.argv[1],"rb")); assert len([e for e in c["ACPI"]["Add"] if e["Path"]=="SSDT-PNLF-FZ.aml"])==1; assert c["NVRAM"]["Add"]["7C436110-AB2A-4BBB-A880-FE41995C9F82"]["boot-args"].split().count("-rmbgopbl")==1' "$T/esp/EFI/OC/config.plist"
+check "a second --brightness --apply does not repeat the entry or the boot-arg" '[ $RC = 0 ] && [ $? = 0 ]'
+run --undo; check "--undo: config.plist as before and the SSDT gone" '[ $RC = 0 ] && [ "$(cksum < "$T/esp/EFI/OC/config.plist")" = "$ORIG" ] && [ ! -e "$T/esp/EFI/OC/ACPI/SSDT-PNLF-FZ.aml" ]'
+cp "$T/esp/EFI/OC/config.plist" "$T/config.keep"
+python3 -I -c 'import plistlib,sys; p=sys.argv[1]; c=plistlib.load(open(p,"rb")); c.setdefault("ACPI",{}).setdefault("Add",[]).append({"Comment":"PNLF","Enabled":True,"Path":"SSDT-PNLF.aml"}); plistlib.dump(c,open(p,"wb"))' "$T/esp/EFI/OC/config.plist"
+run --brightness
+check "the EFI already has a backlight SSDT: it is kept and ours is not added" '[ $RC = 0 ] && has "already has a backlight device (SSDT-PNLF.aml): kept, SSDT-PNLF-FZ.aml not added" && has "boot-args: .*-rmbgopbl$"'
+cp "$T/config.keep" "$T/esp/EFI/OC/config.plist"
+mv "$T/pkg/installer/SSDT-PNLF-FZ.aml" "$T/ssdt.keep"
+run --brightness --apply; check "--brightness without the SSDT next to the installer: stops before writing" '[ $RC = 1 ] && has "SSDT-PNLF-FZ.aml must be in the same folder" && [ "$(cksum < "$T/esp/EFI/OC/config.plist")" = "$ORIG" ]'
+mv "$T/ssdt.keep" "$T/pkg/installer/SSDT-PNLF-FZ.aml"
+echo 15.8.1 > "$T/version"; echo 24H32 > "$T/build"; echo 24.6.0 > "$T/kernel"
 
 echo "== run as root"
 registry 02100000 06150000 c1000000

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
-# Hackintosh troubleshooting: installing and running macOS Sequoia
+# Hackintosh troubleshooting: installing and running macOS Sequoia and macOS Tahoe
 
-What to do when the macOS Sequoia installation, started from Apple's recovery through OpenCore, stops or seems to freeze, and when the screen freezes or shows gradients in bands with the Radeon 610M driver running. Observed on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M), whose installation finished on December 22, 2026.
+What to do when the macOS Sequoia installation, started from Apple's recovery through OpenCore, stops or seems to freeze, when the screen freezes or shows gradients in bands with the Radeon 610M driver running, and when macOS Tahoe 26 comes up without graphics acceleration, sound or brightness control. Observed on the reference machine, a Lenovo IdeaPad 1 `82X5` (Ryzen 5 7520U, Radeon 610M), whose installation finished on December 22, 2026.
 
 Five of these problems in one video, *Five things that stop the installation, and what fixed each one*: [English](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/video/radeon610m-install-troubleshooting-en.mp4) · [YouTube](https://youtu.be/sQi3ojADHBY) (from January 3, 2027); [Portuguese](https://github.com/RLuf/hackintosh-radeon-610m/blob/main/video/radeon610m-install-troubleshooting-pt.mp4) · [YouTube](https://youtu.be/AcYzOSucDp0) (from January 8, 2027).
 
@@ -16,6 +16,9 @@ Five of these problems in one video, *Five things that stop the installation, an
 | [A game using OpenGL freezes the screen](#a-game-using-opengl-freezes-the-screen) | Install `v0057` or newer |
 | [The screen freezes under heavy load](#the-screen-freezes-under-heavy-load) | Install `v0060` or newer |
 | [Gray gradients show in bands](#gray-gradients-show-in-bands) on a 6-bit panel | Install `v0064` or newer and add `-rmbdither` to the boot-args |
+| [No graphics acceleration on macOS Tahoe 26](#no-graphics-acceleration-on-macos-tahoe-26) with `v0064` or older | Install `v0065` or newer |
+| [No sound on macOS Tahoe 26](#no-sound-on-macos-tahoe-26) | Add `SimpleHDA.kext` after `AppleALC.kext` |
+| [No brightness control](#no-brightness-control-for-the-internal-panel) for the internal panel | Install `v0065` or newer with `--brightness` |
 
 For other problems with the graphics driver and its installer, see [Common problems](INSTALL.md#common-problems) in the installation guide.
 
@@ -195,6 +198,91 @@ sudo plutil -replace Misc.Boot.Timeout -integer 5 /Volumes/EFI/EFI/OC/config.pli
 The installer writes the standard boot-args, so add `-rmbdither` again after running it. To turn the feature off, take the word out and restart. `-rmbdither` is for panels with 6 bits per color.
 
 **Tested on.** Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U), BOE `NT156WHM-N44`, 1366x768, macOS Sequoia 15.8.5: with the boot-arg the header is a continuous gradient on the screen.
+
+---
+
+## No graphics acceleration on macOS Tahoe 26
+
+**Symptom.** On macOS Tahoe 26 with the driver of `v0064` or older, the desktop comes up without acceleration. The driver log has one of the 12 stage 3 checks failing, and after it the hardware initialization stays blocked:
+
+```text
+stage 3 preflight: HWLibs parsed GC 10.3.7 -> 10.3.3 -> 10.3.4: FAIL
+stage 3: ttl_hw_init BLOCKED by the preflight, returning 0 (false) without running Apple's code
+```
+
+**Cause.** In the `AMDRadeonX6000HWLibs` of macOS 26.7.5 the version readers of other blocks (DMCU, DMCUB) share the address of the one of the graphics core, so 14 more functions reach the driver's hook; on macOS 15.8.5 only the 3 graphics core functions do. The reading `0x30102` of the display core (DCN 3.1.2) took the place of the graphics core version in the check.
+
+**What to do**
+
+1. Install `v0065` or newer with [the installer](INSTALL.md). Patch `0062` keeps only the graphics core readings for the check, and the installer adds the boot-arg `-rmbgfxbeta`, which lets the kext load on macOS 26.
+2. Restart and check the log:
+
+   ```bash
+   grep -E "gc_get_hw_version|preflight passed" /private/var/log/rmb-msgbuf.log | tail -3
+   ```
+
+   On the reference machine it prints:
+
+   ```text
+   gc_get_hw_version: GC a0303, presenting as 10.3.4
+   gc_get_hw_version: reading 30102 is from another block, passed through
+   stage 3: preflight passed, hardware init allowed
+   ```
+
+**Tested on.** Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U), macOS Tahoe 26.7.5 (25G450): the 12 checks pass and macOS reports `Metal: Supported`.
+
+---
+
+## No sound on macOS Tahoe 26
+
+**Symptom.** On macOS Tahoe 26 there is no sound device in **System Settings** > **Sound**, with the same `AppleALC.kext` and `alcid` that give sound on macOS Sequoia.
+
+**Cause.** macOS 26 does not bring `AppleHDA`, the Apple driver that `AppleALC.kext` patches. The audio controller is left without a driver.
+
+**What to do**
+
+1. Add `SimpleHDA.kext` to the EFI, right after `AppleALC.kext` in `Kernel` > `Add`, with `MinKernel` `25.0.0`.
+2. Turn on `Kernel` > `Quirks` > `DisableLinkeditJettison` and keep `alcid=11` in the boot-args.
+3. Restart.
+
+The download, its SHA-256 and each value are in [Sound on macOS Tahoe](INSTALL.md#sound-on-macos-tahoe).
+
+**Tested on.** Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U, codec Realtek ALC257), macOS Tahoe 26.7.5, `Lilu` 1.7.2, `AppleALC` 1.9.8, `SimpleHDA` 1.0.3: macOS lists the internal speakers, the internal microphone and the line input.
+
+---
+
+## No brightness control for the internal panel
+
+**Symptom.** **System Settings** > **Displays** has no brightness slider for the internal panel, and the screen stays at the level the firmware left.
+
+**Cause.** The firmware tables of the laptop have no backlight device, so macOS builds a plain display without brightness control, and the driver did not answer the panel type or the level.
+
+**What to do**
+
+1. Install `v0065` or newer with the option `--brightness`:
+
+   ```bash
+   bash install-610m.sh --brightness --apply
+   ```
+
+   It copies `SSDT-PNLF-FZ.aml` to `EFI/OC/ACPI`, adds it to `ACPI` > `Add` and adds the boot-arg `-rmbgopbl`.
+2. Restart and move the slider in **System Settings** > **Displays**. The log shows each level:
+
+   ```bash
+   grep -E "panel brightness|bl: level" /private/var/log/rmb-msgbuf.log | tail -3
+   ```
+
+   On the reference machine it prints:
+
+   ```text
+   gopfb: panel brightness on (-rmbgopbl)
+   bl: level 10000: BL_PWM_CNTL c000fa00 -> c000fa00 (period fa0 bits 12, pending polls 34)
+   bl: level 65d1: BL_PWM_CNTL c000fa00 -> c0006360 (period fa0 bits 12, pending polls 167)
+   ```
+
+The details are in [Panel brightness](INSTALL.md#panel-brightness).
+
+**Tested on.** Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U), BOE `NT156WHM-N44`, macOS Tahoe 26.7.5: the screen follows each step of the slider.
 
 ---
 

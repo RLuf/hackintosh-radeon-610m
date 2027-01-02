@@ -14,7 +14,8 @@
         "24H32": "15.8.1, Lenovo 82X5 (reference machine)",
         "24H241": "15.8.3, HP 14-em0021la (issue #1), Asus E1404FA (issue #3)",
         "24H326": "15.8.4, HP 15 with Ryzen 3 7320U (issue #6)",
-        "24H350": "15.8.5, Lenovo 82X5 (reference machine), release v0044: stage 3 preflight passed, 46592-byte ROM on the device, Metal command buffer completed"
+        "24H350": "15.8.5, Lenovo 82X5 (reference machine), release v0044: stage 3 preflight passed, 46592-byte ROM on the device, Metal command buffer completed",
+        "25G450": "26.7.5 (macOS Tahoe), Lenovo 82X5 (reference machine), release v0065: stage 3 preflight passed, Metal supported; the kext loads with -rmbgfxbeta"
       },
       "source": "patch 0001, README"
     },
