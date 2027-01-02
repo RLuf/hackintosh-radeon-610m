@@ -50,6 +50,7 @@ macOS Tahoe 26 on the Radeon 610M: Metal acceleration, sound and panel brightnes
 - `docs/porte-610m/patches/README.md`, `AUTHORS.md`, `CREDITS.md`, `docs/porte-610m/README.md`: patch count and index.
 - `.github/workflows/release.yml` and `tools/release-notes.sh`: release title with both systems and an opening text per version, kept in `.github/release-intro/`.
 - `AGENTS.md`: the ACPI folder, the macOS Tahoe boot-arg and the opening text of a release.
+- `CITATION.cff` and `.zenodo.json`: macOS Tahoe in the description and the keywords of the Zenodo record.
 
 ## [v0064] - 2027-01-01
 
