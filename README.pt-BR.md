@@ -5,9 +5,12 @@
 
 **AMD Mendocino · macOS Sequoia e Tahoe · Ryzen 7520U/7320U**
 
+[![macOS Sequoia 15.8.1 and 15.8.5](https://img.shields.io/badge/macOS-Sequoia%2015.8.1%20%C2%B7%2015.8.5-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
+[![macOS Tahoe 26.7.5 — official stable release](https://img.shields.io/badge/macOS-Tahoe%2026.7.5%20%C2%B7%20Stable-2ea043?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065)
+
 **Homologado por Roger Luft, autor do porte da Radeon 610M, no Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) e 15.8.5 (24H350), e macOS Tahoe 26.7.5 (25G450).**
 
-**macOS Tahoe 26: estável a partir da `v0065`, com Metal, som e brilho da tela. [Como configurar](docs/INSTALL.md#macos-tahoe-26) (em inglês).**
+**Lançamento oficial do projeto: macOS Tahoe 26 agora estável a partir da [`v0065`](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065), com Metal, som e brilho da tela. [Como configurar](docs/INSTALL.md#macos-tahoe-26) (em inglês).**
 
 **[Instalar](#instalação) · [Baixar](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) · [Testes](#testes) · [Vídeos](#vídeos) · [Problemas comuns](#problemas-comuns-no-hackintosh)**
 
@@ -20,6 +23,13 @@
 ## A Radeon 610M funciona no macOS?
 
 **Sim, desde 26 de novembro de 2026.** Este driver para Hackintosh dá à **AMD Radeon 610M** aceleração gráfica com Metal no **macOS Sequoia** e, a partir da `v0065`, no **macOS Tahoe 26**, em notebooks com **Ryzen 5 7520U** e, a partir da `v0043`, com **Ryzen 3 7320U**. Para instalar, veja a [Instalação](#instalação), logo abaixo.
+
+### Versões compatíveis do macOS
+
+| macOS | Versões e builds verificados | Release do projeto | Situação |
+|---|---|---|---|
+| **Sequoia 15** | 15.8.1 (24H32), 15.8.3 (24H241), 15.8.4 (24H326), 15.8.5 (24H350) | [v0065](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065) | ✅ Estável |
+| **Tahoe 26** | **26.7.5 (25G450)** | **[v0065](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065)** | ✅ Suporte oficial estável na máquina de referência |
 
 Notebooks em que ele já rodou:
 
@@ -73,7 +83,7 @@ Cinco recursos são opcionais e vêm desligados. Cada um é ligado por um boot-a
 | `-rmbgopbl` | Controle de brilho da tela interna, junto com o `SSDT-PNLF-FZ.aml` (opção `--brightness` do instalador) | `v0065` |
 
 > [!WARNING]
-> **Driver experimental, no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
+> **Driver no nível do kernel.** Tenha sempre uma entrada limpa do OpenCore ou um pendrive de inicialização antes de instalar ou atualizar.
 
 ---
 
