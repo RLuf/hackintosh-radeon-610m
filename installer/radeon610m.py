@@ -42,6 +42,10 @@ FAKE_DEVICE = 0x73FF
 # Measured working state (README, CHANGELOG): stage 3 and the GPU display path.
 BOOT_ARGS = ["rmbstage=3", "-rmbfbstubs", "-rmbirqauto", "-rmbgopfb", "-rmbpcalloc7e",
              "-rmbagdc", "-rmbgopflip", "-rmbgoplinear"]
+# macOS 26 (Darwin 25) is above the newest kernel the kext declares, so Lilu loads it with this boot-arg.
+BETA_ARG = "-rmbgfxbeta"
+# Patch 0063: panel brightness on the inherited framebuffer, with the PNLF device of SSDT-PNLF-FZ.aml.
+BRIGHTNESS_ARG = "-rmbgopbl"
 
 # DeviceProperties of the port (milestone M2; M3 uses the same ones).
 def gpu_properties(rom):
@@ -379,7 +383,26 @@ def cmd_config(a):
 
     nv = c.setdefault("NVRAM", {}).setdefault("Add", {}).setdefault("7C436110-AB2A-4BBB-A880-FE41995C9F82", {})
     current = nv.get("boot-args", "").split()
-    new = [x for x in current if not (x.startswith("rmbstage=") or x.startswith("-rmb") or x.startswith("agdpmod="))] + BOOT_ARGS
+    args = list(BOOT_ARGS)
+    if a.darwin >= 25:
+        args.append(BETA_ARG)
+        changes.append("Darwin %d: %s, the boot-arg that lets the kext load on macOS 26" % (a.darwin, BETA_ARG))
+    if a.brightness:
+        args.append(BRIGHTNESS_ARG)
+        acpi = c.setdefault("ACPI", {}).setdefault("Add", [])
+        other = [e.get("Path", "") for e in acpi
+                 if e.get("Enabled") and "PNLF" in e.get("Path", "").upper() and e.get("Path") != a.brightness]
+        if other:
+            changes.append("ACPI > Add already has a backlight device (%s): kept, %s not added" % (", ".join(other), a.brightness))
+        else:
+            had = [e for e in acpi if e.get("Path") == a.brightness]
+            for e in had:
+                e["Enabled"] = True
+            if not had:
+                acpi.append({"Comment": "Backlight device for the internal panel (Radeon 610M driver)",
+                             "Enabled": True, "Path": a.brightness})
+            changes.append(("enabled " if had else "added ") + a.brightness + " in ACPI > Add (panel brightness)")
+    new = [x for x in current if not (x.startswith("rmbstage=") or x.startswith("-rmb") or x.startswith("agdpmod="))] + args
     nv["boot-args"] = " ".join(new)
     delete = c["NVRAM"].setdefault("Delete", {}).setdefault("7C436110-AB2A-4BBB-A880-FE41995C9F82", [])
     if "boot-args" not in delete:
@@ -422,6 +445,8 @@ def main():
     k.add_argument("config")
     k.add_argument("--rom", required=True)
     k.add_argument("--gpu-path", required=True)
+    k.add_argument("--darwin", type=int, default=0, help="major version of the running kernel (uname -r)")
+    k.add_argument("--brightness", metavar="AML", help="file name, in EFI/OC/ACPI, of the backlight SSDT to add")
     k.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     return {"detect": cmd_detect, "vfct-info": cmd_vfct_info, "rom": cmd_rom, "config": cmd_config}[a.cmd](a) or 0

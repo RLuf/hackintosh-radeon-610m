@@ -1,13 +1,14 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # installer/ — installer of the Radeon 610M driver
 
-Runs on the user's macOS Sequoia, booted through OpenCore. The step-by-step guide is [`../docs/INSTALL.md`](../docs/INSTALL.md). The release package `Radeon610M-<version>.zip` carries this folder next to the built kext.
+Runs on the user's macOS Sequoia or macOS Tahoe, booted through OpenCore. The step-by-step guide is [`../docs/INSTALL.md`](../docs/INSTALL.md). The release package `Radeon610M-<version>.zip` carries this folder next to the built kext.
 
 | File | What it does |
 |---|---|
 | `install-610m.sh` | `--apply` is the whole installation in one command: it detects the GPU, its path, the video BIOS and the OpenCore EFI, shows what will change, asks for `YES`, backs up the EFI twice (to `~/Radeon610M-backup/` and to `EFI/OC-backup-610m` inside the EFI partition), installs, leaves the check to run by itself at the first login after the restart and offers to restart. With no options it only checks: the same steps in a temporary folder, nothing written. If `python3` is missing (a new macOS has only a stub of it), it asks macOS for Apple's command line tools, waits while you accept them in Apple's window and continues by itself. It lists the graphics cards it finds and stops, before anything is written, when none of them has a driver here. When OpenCore does not name the partition it started from, it finds the EFI partition that holds `EFI/OC/config.plist`. When macOS does not publish the `VFCT` table, it finds a copy (`VFCT*.bin` or `VFCT*.aml`) kept by an earlier installation, next to the script, in `Downloads`, on the EFI partition or on a mounted disk. When the macOS build is not on record for the card, it runs the hooks check given with `--hooks-check`. Run as root, it writes to the home folder of the person logged in. `--undo` restores `EFI/OC` as it was before the driver. |
 | `after-restart.sh` | The check after the restart, run by itself. `--apply` copies it, with the rest of this folder, to `~/Radeon610M-backup/tool/` and writes the LaunchAgent `io.github.rluf.radeon610m.check`, which calls it at login. At the first login after a restart it runs `check-610m.sh`, saves the report as `~/Radeon610M-backup/after-restart-<date-time>.txt`, opens it on the screen, records the result and removes its LaunchAgent. A login with no restart in between leaves it for the next start. |
 | `gpus.json` | The cards the installer knows: the supported one (`1002:1506`, with the PCI revisions and the macOS builds on record, each with its source) and the ones it refuses, with the reason. A new card enters here together with its driver. |
+| `SSDT-PNLF-FZ.aml` | The backlight device for the internal panel, copied to `EFI/OC/ACPI` only with `--brightness`. Source in [`../docs/porte-610m/acpi/`](../docs/porte-610m/acpi/). |
 | `check-610m.sh` | After the restart, checks whether the driver came up. Read-only. |
 | `radeon610m.py` | The tools the installer calls: `detect` (lists the graphics cards and classifies them by `gpus.json`, finds the GPU and its OpenCore path and saves the ACPI `VFCT` table), `vfct-info` (says what a file holds as a `VFCT` table and fails when it is not one with the video BIOS of the `1002:1506`), `rom` (builds the video BIOS the driver needs from the `VFCT`) and `config` (edits the OpenCore `config.plist`; `--dry-run` only shows). Python 3 standard library only. |
 
@@ -34,6 +35,9 @@ Options of `install-610m.sh`, for when automatic detection is not enough:
 | `--hooks-check FILE` | Tool that checks, on this macOS, every point the driver hooks. It runs when the macOS build is not in `gpus.json` for the card; if it fails, nothing is written. Default: `confere-ganchos.py` next to the script, when present. |
 | `--no-auto-check` | With `--apply`: do not leave the check to run by itself at the next login. |
 | `--power` | Also installs `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U; macOS 15.6 to 15.8). Source in [`../third_party/mendocino/`](../third_party/mendocino/). |
+| `--brightness` | Also installs the brightness control of the internal panel: copies `SSDT-PNLF-FZ.aml` to `EFI/OC/ACPI`, adds it to `ACPI` > `Add` and adds the boot-arg `-rmbgopbl`. An EFI that already has a backlight SSDT keeps it and gets only the boot-arg. Measured on macOS 26.7.5. |
+
+On a kernel Darwin 25 or newer (macOS Tahoe) the installer adds the boot-arg `-rmbgfxbeta` by itself, after the working-state boot-args.
 
 The options `--aplicar` and `--desfazer` of the releases up to `v0041` are still accepted.
 

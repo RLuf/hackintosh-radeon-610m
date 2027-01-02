@@ -4,7 +4,7 @@ cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata from this file.
 type: software
 title: 'Hackintosh Radeon 610M — macOS Metal Driver'
-abstract: 'Port of the RembrandtGfx graphics driver to the AMD Radeon 610M (Mendocino, 1002:1506, Ryzen 3 7320U and Ryzen 5 7520U) with Metal acceleration on macOS Sequoia, by Roger Luft. It contains the patch series, the installer, the build and research tools and the documentation. Derivative work of RembrandtGfx by caoshiyuan0211-blip (GPL-2.0). It uses ported logic from Radeonized (MIT, Copyright (c) 2026 RembrandtGPU contributors) and carries MendocinoPowerManagement by HarveyYasuo (GPL-2.0). Developed with Claude (Anthropic) as coding assistant. Full credits and licenses: AUTHORS.md and CREDITS.md.'
+abstract: 'Port of the RembrandtGfx graphics driver to the AMD Radeon 610M (Mendocino, 1002:1506, Ryzen 3 7320U and Ryzen 5 7520U) with Metal acceleration on macOS Sequoia and macOS Tahoe, by Roger Luft. It contains the patch series, the installer, the build and research tools and the documentation. Derivative work of RembrandtGfx by caoshiyuan0211-blip (GPL-2.0). It uses ported logic from Radeonized (MIT, Copyright (c) 2026 RembrandtGPU contributors) and carries MendocinoPowerManagement by HarveyYasuo (GPL-2.0). Developed with Claude (Anthropic) as coding assistant. Full credits and licenses: AUTHORS.md and CREDITS.md.'
 authors:
 - given-names: Roger
   family-names: Luft
@@ -19,6 +19,7 @@ keywords:
 - Radeon 610M
 - AMD Mendocino
 - macOS Sequoia
+- macOS Tahoe
 - Metal
 - kext
 - Lilu

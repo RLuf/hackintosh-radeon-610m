@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
 # Part of the Radeon 610M macOS port: https://github.com/RLuf/hackintosh-radeon-610m
 #
-# Installer for the Radeon 610M driver (RembrandtGfx) on macOS Sequoia with OpenCore.
+# Installer for the Radeon 610M driver (RembrandtGfx) on macOS Sequoia and macOS Tahoe with OpenCore.
 #
 # One command installs:   bash install-610m.sh --apply
 # It finds the graphics card, the OpenCore EFI partition and the video BIOS by itself, shows what will
@@ -33,6 +33,8 @@
 #                     OpenCore does not say, the EFI partition of this Mac that has EFI/OC/config.plist)
 #   --power           also install MendocinoPowerManagement.kext (CPU idle C1/C2 for the Ryzen 5 7520U,
 #                     Mendocino family 17h model A0h; macOS 15.6 to 15.8, Darwin 24.6.0)
+#   --brightness      also install the brightness control of the internal panel: SSDT-PNLF-FZ.aml in
+#                     EFI/OC/ACPI and the boot-arg -rmbgopbl (measured on macOS 26.7.5)
 #   --unverified-revision   with --apply: go on with a 610M whose PCI revision has no boot on record
 #   --hooks-check FILE      tool that checks the driver's hooks on this macOS; run when the macOS
 #                           build is not on record for the card (default: confere-ganchos.py, if present)
@@ -47,7 +49,7 @@ PY=$HERE/radeon610m.py
 ESPCOPY=OC-backup-610m   # second copy of EFI/OC, inside the EFI partition: restorable from any system
 AGENT=io.github.rluf.radeon610m.check   # the LaunchAgent that runs the check once after the restart
 
-MODE=check; KEXT=; VFCT=; GPU=; VRAM=2048; EFIDISK=; POWER=no; PMKEXT=; UNVERIFIED=no; HOOKS=; ASKED=no; AUTOCHECK=yes
+MODE=check; KEXT=; VFCT=; GPU=; VRAM=2048; EFIDISK=; POWER=no; BRIGHT=no; PMKEXT=; UNVERIFIED=no; HOOKS=; ASKED=no; AUTOCHECK=yes
 while [ $# -gt 0 ]; do
   case "$1" in
     --apply|--aplicar) MODE=apply ;;
@@ -62,7 +64,8 @@ while [ $# -gt 0 ]; do
     --vram-mb) VRAM=$2; shift ;;
     --efi) EFIDISK=$2; shift ;;
     --power) POWER=yes ;;
-    -h|--help) sed -n '6,39p' "$0"; exit 0 ;;
+    --brightness) BRIGHT=yes ;;
+    -h|--help) sed -n '6,41p' "$0"; exit 0 ;;
     *) echo "unknown option: $1 (see --help)"; exit 2 ;;
   esac
   shift
@@ -386,6 +389,16 @@ if [ $POWER = yes ]; then
   ok "kext: $PMKEXT ($(shasum -a 256 "$PMKEXT/Contents/MacOS/MendocinoPowerManagement" | cut -c1-16)…)"
 fi
 
+# ---------------------------------------------------------------- panel brightness (optional)
+SSDT=SSDT-PNLF-FZ.aml
+CFGX=(--darwin "$(uname -r | cut -d. -f1)")
+if [ $BRIGHT = yes ]; then
+  step "Panel brightness ($SSDT and -rmbgopbl)"
+  [ -s "$HERE/$SSDT" ] || stop "--brightness: $SSDT must be in the same folder as this script ($HERE)."
+  ok "$SSDT ($(shasum -a 256 "$HERE/$SSDT" | cut -c1-16)…)"
+  CFGX+=(--brightness "$SSDT")
+fi
+
 # ---------------------------------------------------------------- EFI and config
 mount_efi
 cp "$OC/config.plist" "$W/config.plist"
@@ -421,7 +434,7 @@ print('   + Kernel/Add: MendocinoPowerManagement.kext after Lilu (MinKernel = Ma
 PY
 fi
 step "Changes to config.plist"
-python3 -I "$PY" config "$W/config.plist" --rom "$W/610m-73ff-aug.rom" --gpu-path "$GPU" --dry-run | sed 's/^/  /'
+python3 -I "$PY" config "$W/config.plist" --rom "$W/610m-73ff-aug.rom" --gpu-path "$GPU" "${CFGX[@]}" --dry-run | sed 's/^/  /'
 
 if [ "$MODE" = check ]; then
   printf '\nCheck finished. Nothing was written to the EFI.\nTo install, run the same command adding --apply.\n'
@@ -435,6 +448,7 @@ B=$BACKUPS/$STAMP
 while [ -e "$B" ]; do sleep 1; STAMP=$(date +%Y%m%d-%H%M%S); B=$BACKUPS/$STAMP; done   # a backup is never written over another
 echo "   1. back up the whole EFI to $B, and EFI/OC again inside the EFI partition (EFI/$ESPCOPY)"
 echo "   2. copy RembrandtGfx.kext$( [ $LILU = no ] && printf ', Lilu.kext')$( [ $POWER = yes ] && printf ', MendocinoPowerManagement.kext') to EFI/OC/Kexts"
+[ $BRIGHT = no ] || echo "      and $SSDT to EFI/OC/ACPI"
 echo "   3. write config.plist with the changes above"
 [ $AUTOCHECK = no ] || echo "   4. leave the check to run by itself at the first login after the restart"
 printf '   Type YES to continue: '; read -r R; [ "$R" = YES ] || stop "cancelled. Nothing was written."
@@ -476,7 +490,13 @@ if [ $POWER = yes ]; then
   sudo ditto "$PMKEXT" "$OC/Kexts/MendocinoPowerManagement.kext"
   ok "MendocinoPowerManagement.kext installed"
 fi
-python3 -I "$PY" config "$W/config.plist" --rom "$W/610m-73ff-aug.rom" --gpu-path "$GPU" | tail -1 | sed 's/^/   /'
+if [ $BRIGHT = yes ]; then
+  sudo mkdir -p "$OC/ACPI"
+  sudo cp "$HERE/$SSDT" "$OC/ACPI/$SSDT"
+  cmp -s "$HERE/$SSDT" "$OC/ACPI/$SSDT" || stop "the written $SSDT does not match. Run: bash $0 --undo"
+  ok "$SSDT installed in EFI/OC/ACPI"
+fi
+python3 -I "$PY" config "$W/config.plist" --rom "$W/610m-73ff-aug.rom" --gpu-path "$GPU" "${CFGX[@]}" | tail -1 | sed 's/^/   /'
 sudo cp "$W/config.plist" "$OC/config.plist"
 cmp -s "$W/config.plist" "$OC/config.plist" || stop "the written config.plist does not match. Run: bash $0 --undo"
 ok "config.plist written"
@@ -489,7 +509,7 @@ cp "$W/VFCT.bin" "$BACKUPS/VFCT.bin" 2>/dev/null || true
 # when the way back is needed, and a LaunchAgent cannot read Downloads
 TOOL=$BACKUPS/tool
 KEPT=yes
-mkdir -p "$TOOL" 2>/dev/null && cp "$HERE"/install-610m.sh "$HERE"/check-610m.sh "$HERE"/after-restart.sh "$HERE"/radeon610m.py "$HERE"/gpus.json "$TOOL/" 2>/dev/null || KEPT=no
+mkdir -p "$TOOL" 2>/dev/null && cp "$HERE"/install-610m.sh "$HERE"/check-610m.sh "$HERE"/after-restart.sh "$HERE"/radeon610m.py "$HERE"/gpus.json "$HERE"/SSDT-PNLF-FZ.aml "$TOOL/" 2>/dev/null || KEPT=no
 [ $KEPT = yes ] || { warn "could not keep a copy of the installer in $TOOL; the way back is: bash $HERE/install-610m.sh --undo"; TOOL=$HERE; }
 SCHEDULED=no
 if [ $AUTOCHECK = yes ] && [ $KEPT = yes ]; then

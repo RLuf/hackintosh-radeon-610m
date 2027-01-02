@@ -6,15 +6,16 @@
 **AMD Mendocino · macOS Sequoia & Tahoe · Ryzen 7520U/7320U**
 
 [![macOS Sequoia 15.8.1 and 15.8.5](https://img.shields.io/badge/macOS-Sequoia%2015.8.1%20%C2%B7%2015.8.5-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
+[![macOS Tahoe 26.7.5 — official stable release](https://img.shields.io/badge/macOS-Tahoe%2026.7.5%20%C2%B7%20Stable-2ea043?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065)
 [![GPU AMD Radeon 610M](https://img.shields.io/badge/GPU-AMD%20Radeon%20610M%20(1002%3A1506)-ED1C24?style=flat-square&logo=amd&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
 [![Architecture RDNA 2 GC 10.3.7](https://img.shields.io/badge/Arch-RDNA%202%20%C2%B7%20GC%2010.3.7%20%C2%B7%202%20CUs-ED1C24?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m)
 [![Acceleration Metal 3D + WindowServer](https://img.shields.io/badge/Accel-Metal%203D%20%2B%20WindowServer-2ea043?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m)
 [![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-0969da?style=flat-square)](LICENSE)
 [![DOI 10.5281/zenodo.25740290](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25740290-0969da?style=flat-square)](https://doi.org/10.5281/zenodo.25740290)
 
-**Homologated by Roger Luft, author of the Radeon 610M port, on the Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) and 15.8.5 (24H350).**
+**Homologated by Roger Luft, author of the Radeon 610M port, on the Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) and 15.8.5 (24H350), and macOS Tahoe 26.7.5 (25G450).**
 
-**macOS Tahoe 26: in testing, awaiting a stable release.**
+**Official project release: macOS Tahoe 26 is now stable from [`v0065`](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065), with Metal, sound and panel brightness. [How to set it up](docs/INSTALL.md#macos-tahoe-26).**
 
 **[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) · [Tests](#tests) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
 
@@ -26,17 +27,24 @@
 
 ## Does the Radeon 610M work on macOS?
 
-**Yes, since November 26, 2026.** This Hackintosh driver gives the **AMD Radeon 610M** graphics acceleration with Metal on **macOS Sequoia**, on laptops with the **Ryzen 5 7520U** and, from `v0043`, the **Ryzen 3 7320U**. To install it, see [Installation](#installation), right below.
+**Yes, since November 26, 2026.** This Hackintosh driver gives the **AMD Radeon 610M** graphics acceleration with Metal on **macOS Sequoia** and, from `v0065`, on **macOS Tahoe 26**, on laptops with the **Ryzen 5 7520U** and, from `v0043`, the **Ryzen 3 7320U**. To install it, see [Installation](#installation), right below.
+
+### Supported macOS versions
+
+| macOS | Verified version(s) and build(s) | Project release | Status |
+|---|---|---|---|
+| **Sequoia 15** | 15.8.1 (24H32), 15.8.3 (24H241), 15.8.4 (24H326), 15.8.5 (24H350) | [v0065](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065) | ✅ Stable |
+| **Tahoe 26** | **26.7.5 (25G450)** | **[v0065](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065)** | ✅ Official stable support on the reference machine |
 
 Laptops it has run on:
 
-| Laptop | Processor | macOS Sequoia | Source |
+| Laptop | Processor | macOS | Source |
 |---|---|---|---|
-| **Lenovo IdeaPad 1 82X5** | Ryzen 5 7520U | 15.8.1 and 15.8.5 | Reference machine of the port |
-| **HP 14-em0021la** | Ryzen 5 7520U | 15.8.3 | [Issue #1](https://github.com/RLuf/hackintosh-radeon-610m/issues/1) |
+| **Lenovo IdeaPad 1 82X5** | Ryzen 5 7520U | Sequoia 15.8.1 and 15.8.5, Tahoe 26.7.5 | Reference machine of the port |
+| **HP 14-em0021la** | Ryzen 5 7520U | Sequoia 15.8.3 | [Issue #1](https://github.com/RLuf/hackintosh-radeon-610m/issues/1) |
 | **Acer Aspire 3 A315-24P** | Ryzen 5 7520U | Sequoia | [Issue #27](https://github.com/RLuf/hackintosh-radeon-610m/issues/27) |
-| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | 15.8.3 | [Issue #3](https://github.com/RLuf/hackintosh-radeon-610m/issues/3) |
-| **HP 15 (8DC9)** | Ryzen 3 7320U | 15.8.4 | [Issue #6](https://github.com/RLuf/hackintosh-radeon-610m/issues/6) |
+| **Asus Vivobook Go 14 E1404FA** | Ryzen 3 7320U | Sequoia 15.8.3 | [Issue #3](https://github.com/RLuf/hackintosh-radeon-610m/issues/3) |
+| **HP 15 (8DC9)** | Ryzen 3 7320U | Sequoia 15.8.4 | [Issue #6](https://github.com/RLuf/hackintosh-radeon-610m/issues/6) |
 
 ---
 
@@ -46,8 +54,8 @@ One installer does the work: it detects the GPU, builds the video BIOS, copies t
 
 | Your computer now | What to do |
 |---|---|
-| **No macOS yet** (only Linux or Windows) | Start with [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): from Linux, it prepares a disk with Apple's recovery and an OpenCore EFI generated for your hardware. With macOS Sequoia installed, come back here for the graphics driver. While still on Linux, save this computer's video BIOS table to a USB stick, because the driver installer needs it when macOS does not publish it: `sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin` |
-| **macOS Sequoia already boots through OpenCore** | Install the driver with the three steps below. |
+| **No macOS yet** (only Linux or Windows) | Start with [**fzmacinstall**](https://github.com/RLuf/fzmacinstall): from Linux, it prepares a disk with Apple's recovery and an OpenCore EFI generated for your hardware. With macOS installed, come back here for the graphics driver. While still on Linux, save this computer's video BIOS table to a USB stick, because the driver installer needs it when macOS does not publish it: `sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin` |
+| **macOS Sequoia or Tahoe already boots through OpenCore** | Install the driver with the three steps below. |
 | **An older version of this driver is installed** | Download the latest release and follow the same three steps. |
 
 ### Install the driver in three steps
@@ -63,7 +71,7 @@ One installer does the work: it detects the GPU, builds the video BIOS, copies t
 
 3. Restart and log in. About a minute later, a report opens on the screen saying whether the driver came up.
 
-To go back to the EFI from before the driver: `bash install-610m.sh --undo`. On the Ryzen 5 7520U, `bash install-610m.sh --power --apply` also installs the CPU power module.
+To go back to the EFI from before the driver: `bash install-610m.sh --undo`. On the Ryzen 5 7520U, `bash install-610m.sh --power --apply` also installs the CPU power module. `bash install-610m.sh --brightness --apply` also installs the brightness control of the internal panel. On macOS Tahoe the installer adds the boot-arg macOS 26 needs by itself; sound and the rest of the Tahoe setup are in [macOS Tahoe 26](docs/INSTALL.md#macos-tahoe-26).
 
 Every step explained, with the requirements and the common problems: **[step-by-step guide](docs/INSTALL.md)**. The driver was developed on 15.8.1 (24H32); on the same Lenovo 82X5 it runs Metal and the GPU-composited desktop on 15.8.5 (24H350), and it has run on 15.8.3 (24H241) and 15.8.4 (24H326).
 
@@ -71,7 +79,7 @@ Every step explained, with the requirements and the common problems: **[step-by-
 
 From `v0044` the package also carries `MendocinoPowerManagement.kext` (CPU idle C1/C2 for the Ryzen 5 7520U, by HarveyYasuo, GPL-2.0), installed only with `--power`.
 
-From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` to `v0063` are documentation releases with the same 60 patches and the same driver as `v0060`, and `v0064` adds patch `0061`. Four features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine), `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry) and `-rmbdither` (`v0064`, smooth gradients on 6-bit panels). See [Optional features](docs/INSTALL.md#optional-features).
+From `v0052` to `v0060` the release number is the number of the last patch in the series; `v0061` to `v0063` are documentation releases with the same 60 patches and the same driver as `v0060`, `v0064` adds patch `0061` and `v0065` adds patches `0062` and `0063`. Five features are optional and off by default, each turned on by one boot-arg: `-rmbvcn` (`v0053`, H.264 and HEVC hardware video; from `v0058` the codecs are published with no other step), `-rmbvblsync` (`v0054`, display tick on the panel's vertical blank, measured at 60.00 ticks per second on the reference machine), `-rmbsensors` (`v0056`, die temperature and GPU clocks in the I/O Registry), `-rmbdither` (`v0064`, smooth gradients on 6-bit panels) and `-rmbgopbl` (`v0065`, brightness control of the internal panel, with `SSDT-PNLF-FZ.aml`). See [Optional features](docs/INSTALL.md#optional-features).
 
 ---
 
@@ -93,7 +101,7 @@ On **November 26, 2026**, full **Metal 3D rendering** and **GPU-composited Windo
 
 Out of the box, macOS ships zero support for AMD Mendocino (`GC 10.3.7`): `ioreg -c IOAccelerator` comes up empty, no Apple kext matches `0x1506`, and existing community AMD APU efforts — such as NootedRed (Vega) and Radeonized for the 680M ([`src/common/rb_gpuname.h:57`](https://github.com/FranciumOS-org/Radeonized/blob/a5399fe1f3f0338dce3996c6638e78822c5d942c/src/common/rb_gpuname.h#L57-L58)) — do not support the 610M.
 
-This project applies a **61-patch series** on top of **RembrandtGfx** (a [Lilu](https://github.com/acidanthera/Lilu) kernel plugin) to adapt Apple's **Navi 23** graphics stack (`AMDRadeonX6000`, `AMDRadeonX6000Framebuffer`, `AMDRadeonX6000HWLibs`, and the user-space Metal driver) at runtime to Mendocino's much smaller silicon — discovered boot by boot by cross-checking live hardware measurements against Linux `amdgpu`, Mesa, and Apple binary disassembly.
+This project applies a **63-patch series** on top of **RembrandtGfx** (a [Lilu](https://github.com/acidanthera/Lilu) kernel plugin) to adapt Apple's **Navi 23** graphics stack (`AMDRadeonX6000`, `AMDRadeonX6000Framebuffer`, `AMDRadeonX6000HWLibs`, and the user-space Metal driver) at runtime to Mendocino's much smaller silicon — discovered boot by boot by cross-checking live hardware measurements against Linux `amdgpu`, Mesa, and Apple binary disassembly.
 
 ### Measured Highlights
 
@@ -120,7 +128,7 @@ The YouTube videos come out one per day at 17:00 UTC (14:00 in Brasília), from 
 
 ## Hackintosh Troubleshooting
 
-Problems seen while installing macOS Sequoia on the reference machine, and what to do:
+Problems seen while installing and running macOS on the reference machine, and what to do:
 
 | Symptom | What to do |
 |---|---|
@@ -133,6 +141,9 @@ Problems seen while installing macOS Sequoia on the reference machine, and what 
 | **A game using OpenGL freezes the screen** (seen with SuperTuxKart up to `v0056`) | Install `v0057` or newer: the same game runs on OpenGL at 115.7 to 118.2 frames per second. [Details](docs/TROUBLESHOOTING.md#a-game-using-opengl-freezes-the-screen) |
 | **The screen freezes under heavy load** (seen with a page of very large photos, up to `v0059`) | Install `v0060` or newer. [Details](docs/TROUBLESHOOTING.md#the-screen-freezes-under-heavy-load) |
 | **Gray gradients show in 3 or 4 bands** on a 6-bit panel | Install `v0064` or newer and add `-rmbdither` to the boot-args. [Details](docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands) |
+| **No graphics acceleration on macOS Tahoe 26** (up to `v0064`) | Install `v0065` or newer: its installer adds the boot-arg macOS 26 needs. [Details](docs/TROUBLESHOOTING.md#no-graphics-acceleration-on-macos-tahoe-26) |
+| **No sound on macOS Tahoe 26** | macOS 26 has no `AppleHDA`: add `SimpleHDA.kext` after `AppleALC.kext`. [Details](docs/TROUBLESHOOTING.md#no-sound-on-macos-tahoe-26) |
+| **No brightness control** for the internal panel | Install `v0065` or newer with `--brightness`. [Details](docs/TROUBLESHOOTING.md#no-brightness-control-for-the-internal-panel) |
 | The graphics driver installer stops, or macOS does not boot after it | [Common problems](docs/INSTALL.md#common-problems) and [If it does not boot](docs/INSTALL.md#if-it-does-not-boot) |
 
 Full guide: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. The driver installation command by command, with the way back: **[Installing the driver by hand](docs/MANUAL-INSTALL.md)**.
@@ -154,7 +165,7 @@ Full guide: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. The drive
 
 ## Capabilities & Milestone Matrix
 
-> **Patch numbering note:** The kext log label (`kext patch 00NN`) exists from patch `0016` on and follows the patch number up to `0028` (patch `0018` keeps label `0017`); it diverges from `0028b` onward across the **61 patch files** (`0001`–`0061`). `0047` is kext label `0041`; `0049` adds the authorship notice, `0050` sets kext label `0042` and `0051` (PCI revision `C2`, Ryzen 3 7320U) sets kext label `0043`; `0052` to `0059` keep it, `0060` sets kext label `0060` and `0061` sets kext label `0061`. See [`docs/porte-610m/patches/README.md`](docs/porte-610m/patches/README.md) for the label after each patch and [`CHANGELOG.md`](CHANGELOG.md) for the history.
+> **Patch numbering note:** The kext log label (`kext patch 00NN`) exists from patch `0016` on and follows the patch number up to `0028` (patch `0018` keeps label `0017`); it diverges from `0028b` onward across the **63 patch files** (`0001`–`0063`). `0047` is kext label `0041`; `0049` adds the authorship notice, `0050` sets kext label `0042` and `0051` (PCI revision `C2`, Ryzen 3 7320U) sets kext label `0043`; `0052` to `0059` keep it, `0060` sets kext label `0060` and `0061`, `0062` and `0063` each set the label of their own number. See [`docs/porte-610m/patches/README.md`](docs/porte-610m/patches/README.md) for the label after each patch and [`CHANGELOG.md`](CHANGELOG.md) for the history.
 
 | Capability | Status | Kext Label |
 |---|---|---|
@@ -167,7 +178,7 @@ Full guide: **[Hackintosh troubleshooting](docs/TROUBLESHOOTING.md)**. The drive
 | **SMU Dynamic Clock Boost** (`GFXCLK` scaling up to **1900 MHz** under load) | ✅ | `0036` |
 | **GPU-Composited Internal Display** (`AGDC`, `OTG0` timings, `HUBP0` linear page-flip; `WindowServer` ~3% CPU) | ✅ | **`0037–0041`** |
 
-The features below came after label `0043`, which patches `0052` to `0059` keep, so they are listed by patch and release. All were measured on the Lenovo 82X5 with macOS 15.8.5:
+The features below came after label `0043`, which patches `0052` to `0059` keep, so they are listed by patch and release. All were measured on the Lenovo 82X5 with macOS 15.8.5, and the last two with macOS 26.7.5:
 
 | Capability | Status | Patch | Release |
 |---|---|---|---|
@@ -177,6 +188,8 @@ The features below came after label `0043`, which patches `0052` to `0059` keep,
 | **OpenGL 4.1 games** (SuperTuxKart 1.5 at 115.7 to 118.2 frames per second, 0 hangs) | ✅ | `0057` | `v0057` |
 | **Interrupts under heavy load** (about 710,000 Metal command buffers, 0 errors) | ✅ | `0060` | `v0060` |
 | **Smooth gradients on 6-bit panels** (`-rmbdither`): 6-bit spatial dithering in the display engine, [before and after](docs/TROUBLESHOOTING.md#gray-gradients-show-in-bands) | ✅ | `0061` | `v0064` |
+| **macOS Tahoe 26**: Metal on macOS 26.7.5 (12 of 12 preflight checks, `Metal: Supported`) | ✅ | `0062` | `v0065` |
+| **Panel brightness** (`-rmbgopbl` with `SSDT-PNLF-FZ.aml`): the macOS slider drives the backlight of the internal panel | ✅ | `0063` | `v0065` |
 
 ---
 
@@ -220,7 +233,7 @@ OpenCore (EFI/OC)
  │   └─ ATY,bin_image: native Mendocino VBIOS (102-MENDOCINO-006, 46,592 bytes)
  │                     with PCIR header device-id patched to 73ff
  ├─ boot-args: rmbstage=3 -rmbfbstubs -rmbirqauto -rmbgopfb -rmbpcalloc7e -rmbagdc -rmbgopflip -rmbgoplinear
- └─ Lilu + RembrandtGfx (61 patches over upstream 87a01b5)
+ └─ Lilu + RembrandtGfx (63 patches over upstream 87a01b5)
      ├─ stage 3: GPU firmware, memory & graphics core initialized per Linux amdgpu
      ├─ 4a: framebuffers registered & Apple hardware accelerator enabled
      ├─ gopfb: internal panel inherits UEFI GOP mode without Apple DAL, wired via AGDC + HUBP0 linear flip
@@ -228,7 +241,7 @@ OpenCore (EFI/OC)
 ```
 
 > [!WARNING]
-> **Experimental kernel-level GPU modifications.** This driver modifies GPU firmware loading, memory translation, and runtime Metal driver behavior. Although now capable of running as the main `EFI/OC` boot configuration, always keep a clean fallback OpenCore entry (`EFI/OC-NORMAL` or a bootable USB backup) ready when testing or updating patches.
+> **Kernel-level GPU modifications.** This driver modifies GPU firmware loading, memory translation, and runtime Metal driver behavior. Although now capable of running as the main `EFI/OC` boot configuration, always keep a clean fallback OpenCore entry (`EFI/OC-NORMAL` or a bootable USB backup) ready when testing or updating patches.
 
 ---
 
@@ -242,7 +255,7 @@ OpenCore (EFI/OC)
 | [`docs/tree.md`](docs/tree.md) | The OpenCore EFI folder of the reference machine as a tree: what each file is for and which ones the Radeon 610M needs |
 | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) | Hackintosh troubleshooting: problems during the macOS Sequoia installation and what to do |
 | [`docs/porte-610m/`](docs/porte-610m/) | The port: patch series, build and lab scripts, research tools and generated tables, with an index in [`docs/porte-610m/README.md`](docs/porte-610m/README.md) |
-| [`docs/porte-610m/patches/`](docs/porte-610m/patches/) | All 61 patches in the series, applicable via `git am` onto upstream `87a01b5`; [index](docs/porte-610m/patches/README.md) with date, subject and kext label of each |
+| [`docs/porte-610m/patches/`](docs/porte-610m/patches/) | All 63 patches in the series, applicable via `git am` onto upstream `87a01b5`; [index](docs/porte-610m/patches/README.md) with date, subject and kext label of each |
 | [`docs/porte-610m/setup/build-mac.sh`](docs/porte-610m/setup/build-mac.sh) | Builds the kext natively on macOS 15.8.1 |
 | [`docs/porte-610m/setup/`](docs/porte-610m/setup/) | The other build script (milestones M1 to M3 on Linux) and the lab scripts that armed, booted and checked each stage on the development machine ([index](docs/porte-610m/setup/README.md)) |
 | [`docs/porte-610m/tools/`](docs/porte-610m/tools/) | Research tools: video BIOS and firmware readers, Linux register header tools, display table generators, the IP discovery parser test and the log cutter ([index](docs/porte-610m/tools/README.md)) |

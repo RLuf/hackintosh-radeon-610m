@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-2.0-only | Copyright (C) 2026 Roger Luft <https://github.com/RLuf> | https://github.com/RLuf/hackintosh-radeon-610m -->
 # Installing the Radeon 610M driver
 
-This guide adds the driver (`RembrandtGfx.kext`) to a macOS Sequoia that **already boots through OpenCore** and adds graphics acceleration to it. An installer does the technical work: it detects the GPU, builds the video BIOS in the format Apple's driver expects, copies the kext and edits `config.plist`. Before writing anything, it backs up the EFI.
+This guide adds the driver (`RembrandtGfx.kext`) to a macOS Sequoia or macOS Tahoe that **already boots through OpenCore** and adds graphics acceleration to it. An installer does the technical work: it detects the GPU, builds the video BIOS in the format Apple's driver expects, copies the kext and edits `config.plist`. Before writing anything, it backs up the EFI.
 
 No macOS on the computer yet? Install it first with [fzmacinstall](https://github.com/RLuf/fzmacinstall), which prepares a disk with Apple's recovery and an OpenCore EFI generated for your hardware. While still on Linux, save this computer's video BIOS table to a USB stick, because the driver installer needs it when macOS does not publish it:
 
@@ -19,7 +19,7 @@ sudo cat /sys/firmware/acpi/tables/VFCT > VFCT.bin
 | Requirement | How to check |
 |---|---|
 | Laptop with an **AMD Radeon 610M** (`1002:1506`: Ryzen 5 7520U, Ryzen 3 7320U and other Mendocino chips) | `System Information` > `Graphics/Displays` shows `Device ID: 0x1506` |
-| **macOS Sequoia 15.8.1 or 15.8.5** (it has also run on 15.8.3 and 15.8.4) installed and booting through **OpenCore** | `sw_vers -productVersion` prints the version |
+| **macOS Sequoia 15.8.1 or 15.8.5** (it has also run on 15.8.3 and 15.8.4) or **macOS Tahoe 26.7.5**, installed and booting through **OpenCore** | `sw_vers -productVersion` prints the version |
 | **Lilu** in the EFI (if missing, the installer adds the official Lilu 1.7.2) | `EFI/OC/Kexts/Lilu.kext` |
 | Apple's command line tools (for `python3`) | Nothing to do: if they are missing, the installer asks macOS for them, Apple's window opens, you click **Install** and accept the license, and the installer waits and continues by itself |
 | Internet access (to download the driver, unless you have the release `.zip`) | — |
@@ -83,7 +83,7 @@ This one command does the whole installation. It repeats the check, shows what i
 4. writes `config.plist` with:
    - `RembrandtGfx.kext` in `Kernel > Add`, right after Lilu;
    - in the GPU's `DeviceProperties`: `device-id` `FF730000`, `ATY,bin_image` (the generated ROM), `CFG_NO_BOOT_PWDN`, `CFG_USE_AGDC` and `model`;
-   - the boot-args `rmbstage=3 -rmbfbstubs -rmbirqauto -rmbgopfb -rmbpcalloc7e -rmbagdc -rmbgopflip -rmbgoplinear` (the ones you already had, like `-v`, stay);
+   - the boot-args `rmbstage=3 -rmbfbstubs -rmbirqauto -rmbgopfb -rmbpcalloc7e -rmbagdc -rmbgopflip -rmbgoplinear` (the ones you already had, like `-v`, stay), and on macOS Tahoe also `-rmbgfxbeta` (see [macOS Tahoe 26](#macos-tahoe-26));
 5. keeps in `~/Radeon610M-backup/` the VFCT table it used and, in `~/Radeon610M-backup/tool/`, a copy of the installer, so the check and the way back do not depend on the folder you ran it from;
 6. leaves the check ready to run by itself at the first login after the restart;
 7. asks `Restart now?`: `YES` restarts the Mac, Enter leaves it for later.
@@ -157,9 +157,101 @@ With the driver up it shows `"MetalPluginName" = "AMDRadeonX6000MTLDriver"`, the
 
 ---
 
+## macOS Tahoe 26
+
+From `v0065` the driver runs on macOS Tahoe. Homologated on the reference machine, the Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U), with macOS 26.7.5 (25G450). The steps are the same as on Sequoia; this is what macOS 26 adds:
+
+| Part | What macOS 26 needs | Who does it |
+|---|---|---|
+| Boot on AMD | The AMD kernel patches in their macOS 26 form | [fzmacinstall](https://github.com/RLuf/fzmacinstall) writes them when it generates the EFI |
+| Graphics | `RembrandtGfx.kext` of `v0065` or newer and the boot-arg `-rmbgfxbeta` | `install-610m.sh --apply` |
+| Panel brightness | `SSDT-PNLF-FZ.aml` and the boot-arg `-rmbgopbl` | `install-610m.sh --brightness --apply` |
+| Sound | `SimpleHDA.kext` after `AppleALC.kext` | By hand, [steps below](#sound-on-macos-tahoe) |
+
+### Graphics on macOS Tahoe
+
+The installer reads the kernel version. On Darwin 25 or newer it adds `-rmbgfxbeta` after the working-state boot-args: macOS 26 is newer than the newest kernel the kext declares, and this is the boot-arg that lets it load there. The check (Step 3) shows the line:
+
+```text
+ - Darwin 25: -rmbgfxbeta, the boot-arg that lets the kext load on macOS 26
+```
+
+After the restart, the driver log of the reference machine has:
+
+```bash
+grep -E "gc_get_hw_version|preflight passed|kext patch" /private/var/log/rmb-msgbuf.log | tail -4
+```
+
+```text
+gc_get_hw_version: GC a0303, presenting as 10.3.4
+gc_get_hw_version: reading 30102 is from another block, passed through
+stage 3: preflight passed, hardware init allowed
+stage 3: kext patch 0063 (Radeon 610M port by Roger Luft)
+```
+
+and `system_profiler SPDisplaysDataType` reports `Metal: Supported`.
+
+### Panel brightness
+
+```bash
+bash install-610m.sh --brightness            # check only, writes nothing
+bash install-610m.sh --brightness --apply    # install (with backup)
+```
+
+`--brightness` does the same installation and, besides it:
+
+1. copies `SSDT-PNLF-FZ.aml` (in the `installer` folder of the package) to `EFI/OC/ACPI`;
+2. adds it to `ACPI` > `Add` in `config.plist`;
+3. adds the boot-arg `-rmbgopbl`.
+
+The SSDT gives macOS the backlight device the firmware tables of this laptop do not have, and with `-rmbgopbl` the driver answers the level macOS asks for and writes it to the backlight PWM of the panel. If the EFI already has a backlight SSDT (a file with `PNLF` in the name, enabled in `ACPI` > `Add`), the installer keeps it and adds only the boot-arg. `--undo` takes everything back.
+
+After the restart the brightness slider is in **System Settings** > **Displays**. On the reference machine the driver log has, for each level macOS sets:
+
+```bash
+grep -E "panel brightness|bl: (bklt set|level)" /private/var/log/rmb-msgbuf.log | head -5
+```
+
+```text
+gopfb: panel brightness on (-rmbgopbl)
+bl: bklt set 65535
+bl: level 10000: BL_PWM_CNTL c000fa00 -> c000fa00 (period fa0 bits 12, pending polls 34)
+bl: bklt set 26065
+bl: level 65d1: BL_PWM_CNTL c000fa00 -> c0006360 (period fa0 bits 12, pending polls 167)
+```
+
+Measured on the Lenovo 82X5 (panel BOE `NT156WHM-N44`) with macOS 26.7.5.
+
+### Sound on macOS Tahoe
+
+macOS 26 does not bring `AppleHDA`, so `AppleALC.kext` alone has nothing to patch. On the reference machine (codec Realtek ALC257 on the AMD controller `1022:15e3`) the sound works with `SimpleHDA.kext` 1.0.3 added to the same EFI. The kext is not part of this package:
+
+1. Download `SimpleHDA-Tahoe-v1.0.3-RELEASE.zip` from the [SimpleHDA releases page](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.3) and check it:
+
+   ```bash
+   shasum -a 256 SimpleHDA-Tahoe-v1.0.3-RELEASE.zip
+   # b7876d9dc18da056d9dd9467fc4a2efc6bc8b64daeccf6a023770096c0a8dc3e
+   ```
+
+2. With the EFI partition mounted, keep a copy of `config.plist` and copy `SimpleHDA.kext` to `EFI/OC/Kexts`.
+3. In `config.plist`:
+
+   | Where | Value |
+   |---|---|
+   | `Kernel` > `Add` | A new entry right after `AppleALC.kext`: `BundlePath` `SimpleHDA.kext`, `ExecutablePath` `Contents/MacOS/SimpleHDA`, `PlistPath` `Contents/Info.plist`, `Arch` `x86_64`, `MinKernel` `25.0.0`, `Enabled` true. The order is `Lilu.kext`, `AppleALC.kext`, `SimpleHDA.kext`. |
+   | `Kernel` > `Quirks` | `DisableLinkeditJettison` true |
+   | `boot-args` | `alcid=11`, the layout of the ALC257 of this laptop, the same as on Sequoia |
+
+   `MinKernel` `25.0.0` keeps the kext out of macOS Sequoia when the same EFI starts both. `Lilu.kext` must be 1.7.1 or newer.
+4. Restart. **System Settings** > **Sound** lists the internal speakers and the internal microphone.
+
+Measured on the Lenovo 82X5 with macOS 26.7.5, `Lilu` 1.7.2, `AppleALC` 1.9.8 and `SimpleHDA` 1.0.3: macOS lists the internal speakers, the internal microphone and the line input, and the kernel log has no `AppleHDA` error.
+
+---
+
 ## Optional features
 
-Four features of the driver are off by default. Each one is turned on by adding one word to `boot-args` in `EFI/OC/config.plist` (`NVRAM` > `Add` > `7C436110-AB2A-4BBB-A880-FE41995C9F82`) and turned off by taking it out and restarting. None of them is needed for Metal, OpenGL or the GPU-composited desktop.
+Five features of the driver are off by default. Each one is turned on by adding one word to `boot-args` in `EFI/OC/config.plist` (`NVRAM` > `Add` > `7C436110-AB2A-4BBB-A880-FE41995C9F82`) and turned off by taking it out and restarting. None of them is needed for Metal, OpenGL or the GPU-composited desktop.
 
 | Boot-arg | Since | What it does | In the driver log |
 |---|---|---|---|
@@ -167,6 +259,7 @@ Four features of the driver are off by default. Each one is turned on by adding 
 | `-rmbvblsync` | `v0054` | The display tick follows the vertical blank of the panel instead of a timer. Measured on the Lenovo 82X5 (macOS 15.8.5): 60.00 ticks per second, against 61.75 with the timer on a 60.00 Hz panel. | `gopfb: tick follows OTG0 V_BLANK_START (-rmbvblsync)` |
 | `-rmbsensors` | `v0056` | Every 2 s, read-only, the kext reads the die temperature and the GFX and fabric clocks and publishes them as the `RMBSensors` dictionary of the accelerator. Read with `ioreg -rc AMDRadeonX6000_AMDNavi23GraphicsAccelerator -k RMBSensors`. Measured on the Lenovo 82X5 (macOS 15.8.5): 53.75 C at rest to 98.0 C under the test run, GFX clock 400 to 1900 MHz, fabric clock 1200 MHz. From `v0059` the raw `THM_TCON_CUR_TMP` is a 64-bit number. | `RMBSensors` on `AMDRadeonX6000_AMDNavi23GraphicsAccelerator` |
 | `-rmbdither` | `v0064` | For panels with 6 bits per color: turns on 6-bit spatial dithering in the display engine, with the values Linux uses, so gradients do not break into bands. Measured on the Lenovo 82X5 (panel BOE `NT156WHM-N44`, macOS 15.8.5): the firmware leaves `FMT_BIT_DEPTH_CONTROL` at `0x911`, dithering for 8 bits on a 6-bit link, and the driver sets `0xc123`. [Before and after](TROUBLESHOOTING.md#gray-gradients-show-in-bands) | `gopfb: dither: 6-bit spatial dithering ON` |
+| `-rmbgopbl` | `v0065` | Brightness control of the internal panel, together with `SSDT-PNLF-FZ.aml`: the driver answers the level macOS asks for and writes it to the backlight PWM. The installer option `--brightness` puts both in place, see [Panel brightness](#panel-brightness). Measured on the Lenovo 82X5 (macOS 26.7.5): `BL_PWM_CNTL` goes from `c000fa00` to `c0006360` on the first level macOS sets. | lines starting with `bl:` |
 
 `docs/porte-610m/setup/test-vcn.sh` and `test-vblsync.sh` in the repository add the boot-arg after copying the whole `EFI` folder twice, and put the copy back with `--undo`.
 
@@ -203,7 +296,8 @@ Measured on the Lenovo IdeaPad 1 82X5 (details in the [README](../README.md) and
 - H.264 and HEVC hardware video with `-rmbvcn`: Hackintosh Video Tools 20 of 20;
 - die temperature and GPU clocks in the I/O Registry with `-rmbsensors`;
 - display tick at 60.00 per second with `-rmbvblsync`;
-- smooth gradients on a 6-bit panel with `-rmbdither`.
+- smooth gradients on a 6-bit panel with `-rmbdither`;
+- on macOS Tahoe 26.7.5: Metal acceleration, the brightness slider of the internal panel with `--brightness`, and sound with `SimpleHDA.kext`.
 
 ## Uninstall
 

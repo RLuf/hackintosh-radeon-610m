@@ -3,7 +3,7 @@
 
 ## Radeon 610M port
 
-**Roger Luft** — author and copyright holder of the Radeon 610M (Mendocino, `1002:1506`) port: the 61-patch series over RembrandtGfx, the installer, the build and lab scripts, the research tools and the documentation in this repository.
+**Roger Luft** — author and copyright holder of the Radeon 610M (Mendocino, `1002:1506`) port: the 63-patch series over RembrandtGfx, the installer, the build and lab scripts, the research tools and the documentation in this repository.
 
 - Site: <https://about.rogerluft.com.br/?lang=en>
 - ORCID: <https://orcid.org/0009-0002-1370-7278>
