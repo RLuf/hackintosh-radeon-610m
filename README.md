@@ -6,7 +6,7 @@
 **AMD Mendocino · macOS Sequoia & Tahoe · Ryzen 7520U/7320U**
 
 [![macOS Sequoia 15.8.1 and 15.8.5](https://img.shields.io/badge/macOS-Sequoia%2015.8.1%20%C2%B7%2015.8.5-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
-[![macOS Tahoe 26.7.5](https://img.shields.io/badge/macOS-Tahoe%2026.7.5-000000?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
+[![macOS Tahoe 26.7.5 — official stable release](https://img.shields.io/badge/macOS-Tahoe%2026.7.5%20%C2%B7%20Stable-2ea043?style=flat-square&logo=apple&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065)
 [![GPU AMD Radeon 610M](https://img.shields.io/badge/GPU-AMD%20Radeon%20610M%20(1002%3A1506)-ED1C24?style=flat-square&logo=amd&logoColor=white)](https://github.com/RLuf/hackintosh-radeon-610m)
 [![Architecture RDNA 2 GC 10.3.7](https://img.shields.io/badge/Arch-RDNA%202%20%C2%B7%20GC%2010.3.7%20%C2%B7%202%20CUs-ED1C24?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m)
 [![Acceleration Metal 3D + WindowServer](https://img.shields.io/badge/Accel-Metal%203D%20%2B%20WindowServer-2ea043?style=flat-square)](https://github.com/RLuf/hackintosh-radeon-610m)
@@ -15,7 +15,7 @@
 
 **Homologated by Roger Luft, author of the Radeon 610M port, on the Lenovo IdeaPad 1 82X5: macOS Sequoia 15.8.1 (24H32) and 15.8.5 (24H350), and macOS Tahoe 26.7.5 (25G450).**
 
-**macOS Tahoe 26: stable from `v0065`, with Metal, sound and panel brightness. [How to set it up](docs/INSTALL.md#macos-tahoe-26).**
+**Official project release: macOS Tahoe 26 is now stable from [`v0065`](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065), with Metal, sound and panel brightness. [How to set it up](docs/INSTALL.md#macos-tahoe-26).**
 
 **[Install](#installation) · [Download](https://github.com/RLuf/hackintosh-radeon-610m/releases/latest) · [Tests](#tests) · [Videos](#videos) · [Troubleshooting](#hackintosh-troubleshooting)**
 
@@ -28,6 +28,13 @@
 ## Does the Radeon 610M work on macOS?
 
 **Yes, since November 26, 2026.** This Hackintosh driver gives the **AMD Radeon 610M** graphics acceleration with Metal on **macOS Sequoia** and, from `v0065`, on **macOS Tahoe 26**, on laptops with the **Ryzen 5 7520U** and, from `v0043`, the **Ryzen 3 7320U**. To install it, see [Installation](#installation), right below.
+
+### Supported macOS versions
+
+| macOS | Verified version(s) and build(s) | Project release | Status |
+|---|---|---|---|
+| **Sequoia 15** | 15.8.1 (24H32), 15.8.3 (24H241), 15.8.4 (24H326), 15.8.5 (24H350) | [v0065](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065) | ✅ Stable |
+| **Tahoe 26** | **26.7.5 (25G450)** | **[v0065](https://github.com/RLuf/hackintosh-radeon-610m/releases/tag/v0065)** | ✅ Official stable support on the reference machine |
 
 Laptops it has run on:
 
@@ -234,7 +241,7 @@ OpenCore (EFI/OC)
 ```
 
 > [!WARNING]
-> **Experimental kernel-level GPU modifications.** This driver modifies GPU firmware loading, memory translation, and runtime Metal driver behavior. Although now capable of running as the main `EFI/OC` boot configuration, always keep a clean fallback OpenCore entry (`EFI/OC-NORMAL` or a bootable USB backup) ready when testing or updating patches.
+> **Kernel-level GPU modifications.** This driver modifies GPU firmware loading, memory translation, and runtime Metal driver behavior. Although now capable of running as the main `EFI/OC` boot configuration, always keep a clean fallback OpenCore entry (`EFI/OC-NORMAL` or a bootable USB backup) ready when testing or updating patches.
 
 ---
 
